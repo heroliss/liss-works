@@ -1,6 +1,7 @@
 ---
 import type { Project } from '../data/types';
 import Icon from './Icon.astro';
+import PanxuFileCheck from './PanxuFileCheck.astro';
 import { latestReleaseUrl, packageUrl, type ResolvedRelease } from '../lib/github-release';
 import snapshotData from '../data/release-snapshots.json';
 
@@ -53,6 +54,7 @@ const initialAria = snapshot
         <a data-release-notes href={snapshot?.releaseUrl ?? latestReleaseUrl(download)} target="_blank" rel="noopener noreferrer">{snapshot?.cloud ? 'GitHub 备用下载与校验' : '发布说明与校验'}</a>
         {source && <a href={source} target="_blank" rel="noopener noreferrer">查看源码</a>}
       </div>
+      {download.repository === 'heroliss/panxu' && <PanxuFileCheck/>}
     </>
   ) : (
     <>

@@ -17,7 +17,9 @@ Liss 的游戏、开发工具与交互实验作品集，使用 Astro、TypeScrip
 
 截图和文案以实际项目为准，不为尚未公开的项目添加源码、下载或体验地址。Windows 下载自动解析 GitHub 最新正式 Release。盘序的安装版与免安装版来自同一份发布记录，按钮显示各自的包大小。接口不可用时保留构建快照，无快照时提供发布页入口。
 
-盘序发布后可运行现有的 Pages 部署流程，或用 `node --experimental-strip-types scripts/refresh-releases.mjs --panxu-only` 仅刷新盘序。构建时用盘序的 Ed25519 公钥、GitHub 的正式版信息和两个包的长度核对 `panxu-dl.lumaliss.com`。只有一致时才提供镜像链接和签名备份，保留 GitHub 备用入口。站点在 `updates/panxu/stable.json` 提供静态清单，页面优先读取 48 小时内的构建结果。镜像不可用或未跟上正式版时仍保留 GitHub 原地址。清单只摘取公开信息，生成文件和签名私钥都不入库。
+盘序发布后可运行现有的 Pages 部署流程，或用 `node --experimental-strip-types scripts/refresh-releases.mjs --panxu-only` 仅刷新盘序。构建时用盘序的 Ed25519 公钥、GitHub 的正式版信息和两个包的长度核对 `panxu-dl.lumaliss.com`。只有一致时才提供镜像链接和签名备份，保留 GitHub 备用入口。站点在 `updates/panxu/stable.json` 提供静态清单，页面优先读取 48 小时内的构建结果。镜像不可用或未跟上正式版时仍保留 GitHub 原地址。清单只摘取公开信息。生成的线上清单与签名私钥均不入库。测试目录有一份固定的公开历史签名样本，只用于兼容性测试。
+
+盘序详情页的 [核对下载文件](https://heroliss.github.io/liss-works/projects/panxu/#verify-download) 使用浏览器的 Web Crypto 验证版本清单。网页和构建工具共用 `src/lib/panxu-feed.ts` 中的公钥及签名格式。清单验签成功后才允许选择本页版本的 EXE 或 ZIP，先检查类型和长度，再在内存中计算 SHA-256。不会上传、执行、解压或保存用户文件。页面不接受低于构建快照的版本。缺少签名、验签失败、浏览器不支持 Ed25519 或版本不匹配时，不显示校验成功，可去 GitHub 发布页手动核对。清单校验无法证明 Windows 发布者身份，也不能替代系统防护。
 
 ## 本地开发
 

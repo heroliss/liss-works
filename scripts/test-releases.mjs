@@ -1,9 +1,10 @@
-import { generateKeyPairSync, sign } from 'node:crypto';
+import { createHash, generateKeyPairSync, sign } from 'node:crypto';
 import { panxuFeed, confirmMirror, mirrorSignature } from './panxu-feed.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import test from 'node:test';
+import { atLeastDisplayedVersion, checkPanxuFile, verifyPanxuFeed } from '../src/lib/panxu-feed.ts';
 import { projects } from '../src/data/projects.ts';
 import { createReleaseResolver, formatReleaseSize, latestReleaseUrl, packageUrl, parseLatestRelease } from '../src/lib/github-release.ts';
 
@@ -386,12 +387,34 @@ test('R2 activation requires an Ed25519 signature over the GitHub pair and both 
   assert.equal(await mirrorSignature(feed, async () => { throw Error(); }, publicKey), '');
 });
 
-test('a first-party deployment resolves both PanXu buttons without GitHub REST and goes back to GitHub when stale', async () => {
-  const now = Date.parse('2026-11-01T14:00:00Z');
-  const feed = { ...panxuFeed(panxuLatest(), now), signature: '1'.repeat(128) };
-  const calls = [];
+async function signedFixture() {
+  return JSON.parse(await readFile(new URL('./fixtures/panxu-signed-v1.json', import.meta.url), 'utf8'));
+}
+
+test('the official signing key validates both packages with the same bytes as the desktop app', async () => {
+  const feed = await signedFixture();
+  const now = feed.generated_at * 1000;
+  assert.ok(confirmMirror(feed, feed.signature));
+  assert.deepEqual((await verifyPanxuFeed(feed, now)).assets, feed.assets);
+  for (const change of [
+    f => { f.signature = '1'.repeat(128); }, f => { f.body += '!'; }, f => { f.schema = 2; },
+    f => { f.draft = true; }, f => { f.prerelease = true; }, f => { f.repository = 'owner/wrong'; },
+    f => { f.assets[0].digest = 'sha256:' + 'a'.repeat(64); }, f => { f.assets[1].size++; },
+    f => { f.assets[0].browser_download_url = 'https://example.com/other'; },
+    f => { f.assets.push(f.assets[1]); }, f => { f.assets.pop(); }, f => { delete f.signature; },
+  ]) {
+    const copy = structuredClone(feed);
+    change(copy);
+    assert.equal(await verifyPanxuFeed(copy, now), null);
+  }
+});
+
+test('only verified pairs activate the mirror and the file picker, with no trust from cache', async () => {
+  const feed = await signedFixture();
+  const now = feed.generated_at * 1000;
+  const calls = [], storage = memoryStorage();
   const path = '/liss-works/updates/panxu/stable.json';
-  const resolver = createReleaseResolver({ panxuFeed: path, storage: null, now: () => now,
+  const resolver = createReleaseResolver({ panxuFeed: path, storage, now: () => now,
     fetch: async (url, options) => {
       calls.push(url);
       if (url !== path) return response(panxuLatest());
@@ -400,11 +423,51 @@ test('a first-party deployment resolves both PanXu buttons without GitHub REST a
     } });
   const signed = await resolver(panxu);
   assert.deepEqual(calls, [path]);
-  assert.equal(packageUrl(signed, true), 'https://panxu-dl.lumaliss.com/PanXu-3.0.5-setup-x64.exe');
-  assert.equal(packageUrl(signed), 'https://panxu-dl.lumaliss.com/PanXu-3.0.5-win-x64.zip');
+  assert.equal(packageUrl(signed, true), 'https://panxu-dl.lumaliss.com/' + feed.assets[0].name);
+  assert.equal(packageUrl(signed), 'https://panxu-dl.lumaliss.com/' + feed.assets[1].name);
+  assert.deepEqual(signed.verifiedPackages, feed.assets);
+  assert.doesNotMatch([...storage.values.values()].join(''), /verifiedPackages|digest|signature|"cloud"/);
+  const github = 'https://api.github.com/repos/heroliss/panxu/releases/latest';
+  const signature = feed.signature;
+  feed.signature = '1'.repeat(128);
+  const fallback = await resolver(panxu);
+  assert.equal(calls.at(-1), github);
+  assert.equal(fallback.verifiedPackages, undefined);
+  assert.equal(packageUrl(fallback), fallback.url);
   delete feed.signature;
-  assert.equal(packageUrl(await resolver(panxu)), signed.url);
+  const plain = await resolver(panxu);
+  assert.equal(packageUrl(plain), signed.url);
+  assert.equal(plain.verifiedPackages, undefined);
+  assert.equal(calls.at(-1), path);
+  feed.signature = signature;
   feed.generated_at -= 49 * 3600;
-  assert.equal(packageUrl(await resolver(panxu), true), signed.installer.url);
-  assert.equal(calls.at(-1), 'https://api.github.com/repos/heroliss/panxu/releases/latest');
+  assert.equal((await resolver(panxu)).verifiedPackages, undefined);
+  assert.equal(calls.at(-1), github);
+});
+
+test('a fresh site timestamp cannot roll the PanXu page back below its built-in release', () => {
+  for (const candidate of ['v1.99.1', 'v2.5.70', 'v2.6.0', 'v2.6.4-beta']) {
+    assert.equal(atLeastDisplayedVersion(candidate, 'v2.6.1'), false);
+  }
+  for (const candidate of ['v2.6.1', 'v2.10.0', 'v12.0.0']) {
+    assert.equal(atLeastDisplayedVersion(candidate, 'v2.6.1'), true);
+  }
+  assert.equal(atLeastDisplayedVersion('v2.6.0', 'Windows x64'), true);
+});
+
+test('the browser checks the selected bytes, including renamed downloads, and never reads a wrong size', async () => {
+  const hex = createHash('sha256').update('test').digest('hex');
+  const assets = panxuLatest().assets.map(a => ({ ...a, size: 4, digest: 'sha256:' + hex }));
+  for (const type of ['exe', 'zip']) {
+    assert.deepEqual(await checkPanxuFile(new File(['test'], '盘序 (1).' + type.toUpperCase()), assets),
+      { status: 'match', type, hex });
+    assert.equal((await checkPanxuFile(new File(['tess'], 'panxu.' + type), assets)).status, 'digest');
+  }
+  let reads = 0;
+  const stub = { name: 'a.zip', size: 5, arrayBuffer() { reads++; throw Error('locked'); } };
+  assert.equal((await checkPanxuFile(stub, assets)).status, 'size');
+  assert.equal((await checkPanxuFile({ ...stub, name: 'private.txt', size: 4 }, assets)).status, 'type');
+  assert.equal(reads, 0);
+  assert.equal((await checkPanxuFile({ ...stub, size: 4 }, assets)).status, 'unreadable');
+  assert.equal(reads, 1);
 });

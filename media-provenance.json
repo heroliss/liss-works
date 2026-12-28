@@ -1,6 +1,6 @@
 {
   "schema": "showcase.website-media.v1",
-  "generated_at_utc": "2026-12-28T12:45:44.243205+00:00",
+  "generated_at_utc": "2026-12-28T13:27:27.804765+00:00",
   "source_manifest": "captures/selected-manifest.json",
   "source_manifest_sha256": "67d60c2289c031d14b180bc0b26ddcac2548fd7d425474912616c17353b85997",
   "originals_modified": false,
@@ -10546,11 +10546,11 @@
     "source_image_bytes": 70325673,
     "exported_image_bytes": 73748504,
     "video_bytes": 1363373,
-    "font_bytes": 423188,
-    "font_license_and_provenance_bytes": 17912,
-    "published_media_bytes": 75535065,
+    "font_bytes": 423296,
+    "font_license_and_provenance_bytes": 18041,
+    "published_media_bytes": 75535173,
     "total_public_asset_count": 751,
-    "total_public_asset_bytes": 75552977
+    "total_public_asset_bytes": 75553214
   },
   "fonts": {
     "codec": "fontTools WOFF2 with Node native zlib Brotli (quality 11 / font mode), invoked by fontTools",
@@ -10571,6 +10571,7 @@
       "site/src/components/Icon.astro",
       "site/src/components/LabWorkbench.astro",
       "site/src/components/MediaImage.astro",
+      "site/src/components/PanxuFileCheck.astro",
       "site/src/components/PanxuShowcase.astro",
       "site/src/components/ProjectArtifact.astro",
       "site/src/components/ProjectAtmosphere.astro",
@@ -10620,6 +10621,7 @@
       "site/src/lib/evolution.ts",
       "site/src/lib/floyd.ts",
       "site/src/lib/github-release.ts",
+      "site/src/lib/panxu-feed.ts",
       "site/src/lib/project-search.ts",
       "site/src/lib/safe-json.ts",
       "site/src/lib/site-path.ts",
@@ -10648,6 +10650,7 @@
       "site/src/scripts/lab-room-motion.ts",
       "site/src/scripts/layered-showcase.ts",
       "site/src/scripts/motion.ts",
+      "site/src/scripts/panxu-file-check.ts",
       "site/src/scripts/panxu-showcase.ts",
       "site/src/scripts/project-atmosphere.ts",
       "site/src/scripts/project-ending.ts",
@@ -10741,14 +10744,14 @@
       {
         "path": "site/public/fonts/noto-sans-sc-subset.woff2",
         "url": "/fonts/noto-sans-sc-subset.woff2",
-        "bytes": 408612,
-        "sha256": "1b989faf92e06519ffc776e66a47caac25acc4c28c42ad7e2bc5b58d0372c0f8",
+        "bytes": 408720,
+        "sha256": "532ea2b15601489fa74a83e99ed6ed1d0cba180d68c098cc449b24bfe12489ba",
         "family": "Noto Sans SC",
         "source": "C:\\Windows\\Fonts\\NotoSansSC-VF.ttf",
         "source_sha256": "763146584cf0710223441356b4395e279021b0806c196614377a7a0174ae074a",
         "source_bytes": 17773244,
-        "requested_codepoints": 1448,
-        "included_codepoints": 1450,
+        "requested_codepoints": 1450,
+        "included_codepoints": 1452,
         "missing_cjk": [],
         "roundtrip_decode_verified": true
       }

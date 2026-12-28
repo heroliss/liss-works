@@ -1,3 +1,5 @@
+import { atLeastDisplayedVersion } from '../lib/panxu-feed';
+import { setupPanxuCheck } from './panxu-file-check';
 import { packageUrl, resolveLatestRelease } from '../lib/github-release';
 
 document.querySelectorAll<HTMLElement>('[data-release-download]').forEach(async entry => {
@@ -15,6 +17,12 @@ document.querySelectorAll<HTMLElement>('[data-release-download]').forEach(async 
       assetPattern: entry.dataset.assetPattern ?? '',
       installerPattern,
     });
+    if (release && entry.dataset.repository === 'heroliss/panxu' && installerPattern
+        && !atLeastDisplayedVersion(release.version, metadata.textContent?.trim() ?? '')) {
+      setupPanxuCheck(entry, null);
+      return;
+    }
+    setupPanxuCheck(entry, release);
     if (release) {
       link.href = packageUrl(release);
       link.removeAttribute('target');

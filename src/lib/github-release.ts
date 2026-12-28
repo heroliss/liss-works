@@ -1,3 +1,5 @@
+import { verifyPanxuFeed, type PanxuAsset } from './panxu-feed.ts';
+
 /** Public GitHub release metadata. No credentials or private API access are used. */
 export interface ReleaseConfig {
   repository: string;
@@ -18,6 +20,8 @@ export interface ResolvedRelease extends DownloadAsset {
   releaseUrl: string;
   installer?: DownloadAsset;
   cloud?: boolean;
+  /** In memory only. Set after verification of a signed, matching two-file release. */
+  verifiedPackages?: readonly PanxuAsset[];
 }
 
 type ReleaseStorage = Pick<Storage, 'getItem' | 'setItem'>;
@@ -228,15 +232,24 @@ export function createReleaseResolver(environment: ReleaseResolverEnvironment = 
             try {
               const result = await fetchRelease(environment.panxuFeed, { credentials: 'omit', referrerPolicy: 'no-referrer',
                 mode: 'same-origin', redirect: 'error', signal: controller.signal });
-              const feed: unknown = result.ok ? await result.json() : null;
+              const feed: unknown = result.ok && Number(result.headers?.get('content-length') ?? 0) <= 65536
+                ? await result.json() : null;
               if (record(feed) && feed.schema === 1 && feed.repository === valid.repository
                   && typeof feed.generated_at === 'number' && Number.isSafeInteger(feed.generated_at)) {
-                const age = now() - feed.generated_at * 1000;
-                const parsed = age >= -300_000 && age <= 48 * 3600_000 ? parseLatestRelease(feed, valid) : null;
-                if (parsed && (!valid.setup || parsed.installer)) {
-                  // Only the same-origin build can attest to this release's mirror.
-                  if (typeof feed.signature === 'string' && /^[0-9a-f]{128}$/.test(feed.signature)) parsed.cloud = true;
-                  return parsed;
+                const time = now();
+                const age = time - feed.generated_at * 1000;
+                if (age >= -300_000 && age <= 48 * 3600_000) {
+                  // An unsigned site snapshot can only select official GitHub links. If a signature
+                  // is present and invalid, ignore the entire response and ask GitHub directly.
+                  const signed = await verifyPanxuFeed(feed, time);
+                  const parsed = parseLatestRelease(signed ?? ('signature' in feed ? null : feed), valid);
+                  if (parsed && (!valid.setup || parsed.installer)) {
+                    if (signed && parsed.installer) {
+                      parsed.cloud = true;
+                      parsed.verifiedPackages = signed.assets;
+                    }
+                    return parsed;
+                  }
                 }
               }
             } catch { /* a cached page can outlive its feed */ }

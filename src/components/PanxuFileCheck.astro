@@ -1,0 +1,46 @@
+---
+import Icon from './Icon.astro';
+---
+<details id="verify-download" class="file-check" data-file-check>
+  <summary>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.65" aria-hidden="true">
+      <path d="M12 2 3.5 5.5V11c0 5.2 4.5 9.1 8.5 11 4-1.9 8.5-5.8 8.5-11V5.5L12 2Z"/><path d="m8.5 11.5 2.3 2.3 4.9-5"/>
+    </svg>
+    核对下载文件 <small>仅在本机</small><Icon name="chevron" size={15}/>
+  </summary>
+  <div class="file-check-body">
+    <p data-check-intro>可在 GitHub 发布页找到 SHA256SUMS.txt，手动核对文件摘要。</p>
+    <button type="button" hidden data-check-choose>选择 EXE 或 ZIP</button>
+    <input type="file" hidden accept=".exe,.zip" aria-label="选择盘序下载文件" />
+    <div role="status" aria-live="polite" aria-atomic="true">
+      <strong data-check-result></strong>
+      <span data-check-reason></span>
+      <code data-check-hash></code>
+    </div>
+    <p class="file-check-limit">校验只确认文件与发布清单一致。Windows 仍可能显示「未知发布者」。遇到安全警报请暂停安装。</p>
+  </div>
+</details>
+<style>
+  :global([data-project-world="panxu"] .project-intro-copy) { align-self: start; }
+  .file-check { scroll-margin-top: clamp(112px, 26vh, 260px); width: 100%; min-width: 0; border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); color: var(--ink); font-size: 14px; text-align: left; }
+  summary { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; list-style: none; font-weight: 600; }
+  summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+  summary::-webkit-details-marker { display: none; }
+  summary small { margin-left: auto; color: var(--muted); font-weight: 450; font-size: 12px; }
+  summary :global(svg:last-child) { transition: transform 160ms; }
+  details[open] summary :global(svg:last-child) { transform: rotate(90deg); }
+  .file-check-body { display: grid; gap: 10px; line-height: 1.65; padding: 2px 0 10px; }
+  .file-check-body p { margin: 0; font-size: 13px; line-height: inherit; }
+  .file-check-limit { color: var(--muted); }
+  button { justify-self: start; background: var(--ink); color: var(--bg); font: inherit; font-weight: 600; padding: 8px 16px; min-height: 42px; border: 1px solid transparent; border-radius: 22px; cursor: pointer; }
+  button:disabled { opacity: .65; cursor: progress; }
+  :is(summary, button):focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+  .file-check :is([hidden], [role=status]:not([data-state])) { display: none; }
+  [role=status] { padding: 8px 12px; border-inline-start: 3px solid var(--muted); overflow-wrap: anywhere; }
+  [role=status][data-state=match] { border-color: #229575; }
+  [role=status][data-state=error] { border-color: #df7745; }
+  [role=status] :is(strong, span, code):not(:empty) { display: block; }
+  [role=status] span { font-size: 13px; }
+  code { max-width: 32ch; font-family: Consolas, ui-monospace, monospace; font-size: 12px; line-height: 1.5; margin-top: 4px; word-break: break-all; user-select: all; }
+  @media (prefers-reduced-motion: reduce) { summary :global(svg:last-child) { transition: none; } }
+</style>
