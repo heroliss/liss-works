@@ -210,6 +210,15 @@
       "capture_receipt": "verification/panxu-public-20261228/sandbox-captures.json"
     },
     {
+      "repo": "panxu",
+      "source": "captures/panxu/20261228/14-local-preview.png",
+      "source_sha256": "c92ff73c7723019c19b7e5115b7e3107eb6f6e639b55a8830748c22120b5eb02",
+      "width": 2640,
+      "height": 1720,
+      "authenticity": "PanXu 2.6.1 UI, captured at 2x in Chrome (1320 × 860 CSS pixels). Local duplicate viewer with the simulated camera and backup folders from the Windows sandbox. Example sandbox path. No personal files or real accounts.",
+      "capture_receipt": "verification/panxu-public-20261228/preview-261-capture.json"
+    },
+    {
       "repo": "china-house-price-map",
       "source": "captures/china-house-price-map/selected-20261118/v2-01-national-eight-metrics.png",
       "source_sha256": "c94d4a5bf499236c9b7e000c8e59bd45c6407f1b87af501a63f69e101e178585",

@@ -1,6 +1,6 @@
 {
   "schema": "showcase.website-media.v1",
-  "generated_at_utc": "2026-12-28T11:14:34.768779+00:00",
+  "generated_at_utc": "2026-12-28T12:45:44.243205+00:00",
   "source_manifest": "captures/selected-manifest.json",
   "source_manifest_sha256": "67d60c2289c031d14b180bc0b26ddcac2548fd7d425474912616c17353b85997",
   "originals_modified": false,
@@ -8927,6 +8927,74 @@
       ]
     },
     {
+      "repo": "panxu",
+      "source": "captures/panxu/20261228/14-local-preview.png",
+      "source_sha256": "c92ff73c7723019c19b7e5115b7e3107eb6f6e639b55a8830748c22120b5eb02",
+      "source_bytes": 299488,
+      "source_width": 2640,
+      "source_height": 1720,
+      "source_authenticity": "PanXu 2.6.1 UI, captured at 2x in Chrome (1320 × 860 CSS pixels). Local duplicate viewer with the simulated camera and backup folders from the Windows sandbox. Example sandbox path. No personal files or real accounts.",
+      "crop": false,
+      "upscaled": false,
+      "full": {
+        "path": "site/public/media/panxu/14-local-preview.webp",
+        "url": "/media/panxu/14-local-preview.webp",
+        "bytes": 117288,
+        "sha256": "b6f510369fd46deb121ee2fc00998c9c1947f80deb5f6f50235c7ba892050f09",
+        "width": 2640,
+        "height": 1720,
+        "codec": "webp",
+        "quality": 92,
+        "lossless": true
+      },
+      "variants": [
+        {
+          "path": "site/public/media/panxu/14-local-preview-320.webp",
+          "url": "/media/panxu/14-local-preview-320.webp",
+          "bytes": 7970,
+          "sha256": "d7852ebcc1363bf2e44a88ee1001401be6975227c8a6698ef8921952e34f293a",
+          "width": 320,
+          "height": 208,
+          "codec": "webp",
+          "quality": 92,
+          "lossless": false
+        },
+        {
+          "path": "site/public/media/panxu/14-local-preview-640.webp",
+          "url": "/media/panxu/14-local-preview-640.webp",
+          "bytes": 22280,
+          "sha256": "00c48bf7277dabb2f40e20039f9a8538d0a843a4b98b9a8937fdfb1aca47c999",
+          "width": 640,
+          "height": 417,
+          "codec": "webp",
+          "quality": 92,
+          "lossless": false
+        },
+        {
+          "path": "site/public/media/panxu/14-local-preview-960.webp",
+          "url": "/media/panxu/14-local-preview-960.webp",
+          "bytes": 39504,
+          "sha256": "b1bfd6a3a4b295183160a0686e347ce6f554bcc3898edff09c5a57c8c120d2c9",
+          "width": 960,
+          "height": 625,
+          "codec": "webp",
+          "quality": 92,
+          "lossless": false
+        },
+        {
+          "path": "site/public/media/panxu/14-local-preview-1600.webp",
+          "url": "/media/panxu/14-local-preview-1600.webp",
+          "bytes": 83026,
+          "sha256": "b21c803856f2aa347cd281eacfc1476ef396ed87e764d416f1462e14dd2f5b30",
+          "width": 1600,
+          "height": 1042,
+          "codec": "webp",
+          "quality": 92,
+          "lossless": false
+        }
+      ]
+    },
+    {
       "repo": "china-house-price-map",
       "source": "captures/china-house-price-map/selected-20261118/v2-01-national-eight-metrics.png",
       "source_sha256": "c94d4a5bf499236c9b7e000c8e59bd45c6407f1b87af501a63f69e101e178585",
@@ -10473,16 +10541,16 @@
     "note": "Real map UI capture, 19.133 s, encoded 30 CFR with frame duplication; not a rendering performance claim."
   },
   "totals": {
-    "original_image_count": 178,
-    "exported_image_count": 740,
-    "source_image_bytes": 70026185,
-    "exported_image_bytes": 73478436,
+    "original_image_count": 179,
+    "exported_image_count": 745,
+    "source_image_bytes": 70325673,
+    "exported_image_bytes": 73748504,
     "video_bytes": 1363373,
     "font_bytes": 423188,
     "font_license_and_provenance_bytes": 17912,
-    "published_media_bytes": 75264997,
-    "total_public_asset_count": 746,
-    "total_public_asset_bytes": 75282909
+    "published_media_bytes": 75535065,
+    "total_public_asset_count": 751,
+    "total_public_asset_bytes": 75552977
   },
   "fonts": {
     "codec": "fontTools WOFF2 with Node native zlib Brotli (quality 11 / font mode), invoked by fontTools",
@@ -10708,7 +10776,7 @@
     },
     {
       "path": "site/media-additions.json",
-      "sha256": "2d9d5291e8d620bb39821c86bee333d68bcdfb11b06d684dd7674d5f244ff01d"
+      "sha256": "cb63570c37276de7b8be9e18bce218e14fecee5a8fcf7871025bcde99aeb2598"
     }
   ]
 }
