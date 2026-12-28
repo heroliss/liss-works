@@ -10,3 +10,4 @@ dist/
 .env
 .env.*
 *.sqlite
+/public/updates/panxu/stable.json

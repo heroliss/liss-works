@@ -1,4 +1,4 @@
-import { resolveLatestRelease } from '../lib/github-release';
+import { packageUrl, resolveLatestRelease } from '../lib/github-release';
 
 document.querySelectorAll<HTMLElement>('[data-release-download]').forEach(async entry => {
   const link = entry.querySelector<HTMLAnchorElement>('[data-release-link]');
@@ -16,7 +16,7 @@ document.querySelectorAll<HTMLElement>('[data-release-download]').forEach(async 
       installerPattern,
     });
     if (release) {
-      link.href = release.url;
+      link.href = packageUrl(release);
       link.removeAttribute('target');
       if (installerPattern) {
         const installer = entry.querySelector<HTMLAnchorElement>('[data-installer-link]')!;
@@ -25,13 +25,14 @@ document.querySelectorAll<HTMLElement>('[data-release-download]').forEach(async 
         const notes = entry.querySelector<HTMLAnchorElement>('[data-release-notes]')!;
         // Refresh both choices together. A ZIP-only release must retire the previous setup link.
         installer.hidden = !release.installer;
-        if (release.installer) installer.href = release.installer.url;
+        if (release.installer) installer.href = packageUrl(release, true);
         else installer.removeAttribute('href');
         setupSize.textContent = release.installer ? `EXE · ${release.installer.sizeLabel}` : '';
         link.classList.toggle('secondary', Boolean(release.installer));
         label.textContent = '下载免安装版';
         zipSize.textContent = `ZIP · ${release.sizeLabel}`;
         notes.href = release.releaseUrl;
+        if (entry.dataset.repository === 'heroliss/panxu') notes.textContent = release.cloud ? 'GitHub 备用下载与校验' : '发布说明与校验';
         metadata.textContent = release.version;
         entry.dataset.state = 'resolved';
         return;
