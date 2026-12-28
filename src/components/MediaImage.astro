@@ -11,7 +11,7 @@ const srcset = rawSrcset.split(',').map(candidate => {
   return [sitePath(url), ...descriptor].join(' ');
 }).join(', ');
 ---
-{zoom ? <a href={src} class:list={['media-link', className]} data-lightbox data-gallery={group} data-title={image.alt} data-caption={image.caption} aria-label={`放大查看：${image.alt}`}>
+{zoom ? <a href={src} class:list={['media-link', className]} data-lightbox data-gallery={group} data-title={image.alt === image.caption ? image.kind : image.alt} data-caption={image.caption} aria-label={`放大查看：${image.alt}`}>
  <img src={src} srcset={srcset} sizes={sizes} width={image.width} height={image.height} alt={image.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : 'auto'}/>
 </a> : <img class={className} src={src} srcset={srcset} sizes={sizes} width={image.width} height={image.height} alt={image.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : 'auto'}/>}
 

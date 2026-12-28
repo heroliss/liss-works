@@ -24,6 +24,7 @@ const {
 const { projects } = await import('../src/data/projects.ts');
 const { projectWorlds } = await import('../src/data/project-worlds.ts');
 const { serializeJsonForHtml } = await import('../src/lib/safe-json.ts');
+const { searchKey, searchTerms, matchesProject, archiveLocation } = await import('../src/lib/project-search.ts');
 resolver.deregister();
 
 const site = path.resolve(import.meta.dirname, '..');
@@ -109,6 +110,25 @@ check('projects library exposes the featured filter without duplicating cards in
   const projectsPage = fs.readFileSync(path.join(site, 'src/pages/projects/index.astro'), 'utf8');
   assert.match(projectsPage, /data-group-filter="featured"/);
   assert.doesNotMatch(projectsPage, /FeaturedProjectsShowcase/);
+});
+
+check('archive search supports combined keywords, IME punctuation and exact technical labels', () => {
+  const item = { text: searchKey('盘序 · Windows 磁盘清理助手 PanXu Python C++'), tags: ['python', 'c++'], group: 'tools', featured: true };
+  assert.deepEqual(searchTerms('  磁盘　清理，清理  '), ['磁盘', '清理']);
+  assert.ok(matchesProject(item, searchTerms('清理 磁盘 ＰＡＮＸＵ'), 'featured', 'python'));
+  assert.ok(matchesProject(item, searchTerms('Ｃ＋＋ 磁盘'), 'tools', 'c++'));
+  assert.ok(!matchesProject(item, searchTerms('磁盘 清理'), 'games', ''));
+  assert.ok(!matchesProject(item, searchTerms('磁盘 词典'), 'all', ''));
+  assert.ok(!matchesProject(item, [], 'all', 'c'));
+  assert.ok(!matchesProject({ ...item, featured: false }, [], 'featured', ''));
+});
+
+check('filter links keep their site base, unrelated parameters, anchor, and C++ punctuation', () => {
+  const href = 'https://example.test/liss-works/projects/?ref=home&tag=Python#atlas-filters';
+  const filtered = archiveLocation(href, 'tools', 'C++', '  时钟 搜索 ');
+  const parsed = new URL(filtered, href);
+  assert.deepEqual(Object.fromEntries(parsed.searchParams), { ref: 'home', group: 'tools', tag: 'C++', q: '时钟 搜索' });
+  assert.equal(archiveLocation(parsed.href, 'all', '', ''), '/liss-works/projects/?ref=home#atlas-filters');
 });
 
 console.log(`featured & hardening checks: ${checks.length} passed`);

@@ -54,6 +54,7 @@
 .detail-page[data-project-world] .project-facts__featured:is(:hover, :focus-visible) svg { color: #161006; fill: #161006; }
 
 /* The existing document anchors become a calm, readable chapter index that yields smoothly to the site header. */
+.detail-page[data-project-world] .project-contents .chapter-compact { display: none; }
 .detail-page[data-project-world] .project-contents {
   position: sticky;
   top: 78px;
@@ -306,7 +307,7 @@
   .detail-page[data-project-world] .engineering-topic:not(.engineering-topic--media) .engineering-copy { display: block; width: 100%; max-width: 100%; }
   .detail-page[data-project-world] .engineering-topic:not(.engineering-topic--media) .engineering-points { display: block; }
   .detail-page[data-project-world] .project-facts { font-size: 14px; gap: 7px 12px; }
-  .detail-page[data-project-world] .project-contents { top: 62px; padding: 6px 14px; gap: 0 18px; margin-top: 28px; font-size: 14px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; border-radius: 12px; }
+  .detail-page[data-project-world] .project-contents { top: 68px; padding: 6px 14px; gap: 0 18px; margin-top: 28px; font-size: 14px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; border-radius: 12px; }
   .detail-page[data-project-world] .project-contents::-webkit-scrollbar { display: none; }
   :root[data-header-hidden='true'] .detail-page[data-project-world] .project-contents { top: 8px; }
   .detail-page[data-project-world] .project-contents a { min-height: 42px; flex: none; }
@@ -339,3 +340,33 @@
   .detail-page[data-project-world] .signature-entry--principle,
   .detail-page[data-project-world] .engineering-copy[data-copy-density='long'] { border: 1px solid CanvasText; }
 }
+
+/* Keep all chapter links visible while readers move through a long project. */
+@media (max-width: 650px) {
+  .detail-page[data-project-world] nav.project-contents {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    padding: 4px;
+    gap: 0;
+  }
+  .detail-page[data-project-world] nav.project-contents a {
+    min-height: 44px;
+    justify-content: center;
+    padding: 0;
+    gap: 0;
+  }
+  .detail-page[data-project-world] nav.project-contents .chapter-label { display: none; }
+  .detail-page[data-project-world] nav.project-contents .chapter-compact { display: inline; }
+  .detail-page[data-project-world] nav.project-contents a:focus-visible { outline-offset: -2px; }
+}
+
+/* Keep commands readable and copyable at narrow widths and high zoom. */
+.detail-page[data-project-world] .code-block pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+.detail-page[data-project-world] .code-block code { white-space: inherit; }
+.detail-page[data-project-world] .code-toolbar { flex-wrap: wrap; }
+.detail-page[data-project-world] .copy-button { min-width: 54px; min-height: 40px; }

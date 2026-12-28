@@ -13,6 +13,13 @@ const ga = createEvolution(42);
 ---
 
 <lab-workbench class:list={['workbench', { compact, 'lab-workbench--room': !compact }]} data-compact={String(compact)}>
+  <noscript>
+    <style is:inline>
+      .lab-room__motion, lab-workbench :is(.graph-toolbar,.graph-hint,.route-inputs,.graph-settings,.matrix-heading,.ga-controls,.input-note) { display:none!important; }
+      lab-workbench .graph-node { pointer-events:none; }
+    </style>
+    <p class="noscript-note">当前展示默认计算结果。启用 JavaScript 后可以选择节点、调整边权和运行演化。</p>
+  </noscript>
   <section class="lab-route-experiment" id={compact ? undefined : 'route-lab'} aria-label="Floyd 最短路径实验" data-lab-station>
   {!compact && <header class="lab-intro">
     <div class="lab-experiment-title"><h2>Floyd 最短路径</h2></div>
@@ -29,7 +36,7 @@ const ga = createEvolution(42);
       </div>
       <div class="graph-map">
       <div class="graph-map__depth" aria-hidden="true"><span data-lab-field></span></div>
-      <svg class="graph" viewBox="0 0 600 360" role="group" aria-label="六节点路径图。可聚焦节点，按回车或空格选择。青色线表示当前最短路径。">
+      <svg class="graph" viewBox="0 0 600 360" role="group" aria-label="六节点路径图。青色线表示当前最短路径。">
         <g data-edges>
           {edges.map((edge) => {
             const from = nodes.find((node) => node.id === edge.from)!;
@@ -41,7 +48,7 @@ const ga = createEvolution(42);
           })}
         </g>
         <g>
-          {nodes.map((node, index) => <g class:list={['graph-node', { endpoint: index === 0 || index === 5, 'on-path': path.includes(index) }]} role="button" tabindex="0" data-node={node.id} aria-label={`${node.id}，选择为终点`} aria-pressed={index === 5}>
+          {nodes.map((node, index) => <g class:list={['graph-node', { endpoint: index === 0 || index === 5, 'on-path': path.includes(index) }]} data-node={node.id}>
             <circle class="node-hit" cx={node.x} cy={node.y} r="41" />
             <circle cx={node.x} cy={node.y} r="26" />
             <text x={node.x} y={node.y + 1}>{node.id}</text>
@@ -80,7 +87,7 @@ const ga = createEvolution(42);
   </div>
   {!compact && <div class="matrix-section">
     <div class="matrix-copy"><h3>把结果放进矩阵</h3><p class="matrix-note">同一网络，另一种读法。行是起点，列是终点。∞ 表示不可达；青色单元格对应当前查询。</p><p class="matrix-tip">先对照邻接与最短距离：没有直连，不一定无法到达。再试“F 节点断开”，观察真正的不可达。</p></div>
-    <div class="matrix-evidence"><div class="matrix-heading"><label>查看<select name="matrix" aria-label="矩阵类型"><option value="shortest">最短距离矩阵</option><option value="adjacency">原始邻接矩阵</option></select></label></div>
+    <div class="matrix-evidence"><noscript><p>最短距离矩阵</p></noscript><div class="matrix-heading"><label>查看<select name="matrix" aria-label="矩阵类型"><option value="shortest">最短距离矩阵</option><option value="adjacency">原始邻接矩阵</option></select></label></div>
     <div class="matrix-scroll" tabindex="0" role="region" aria-label="路径距离矩阵，可横向滚动">
       <table class="distance-matrix">
         <caption data-matrix-caption>最短距离矩阵</caption>
@@ -104,7 +111,6 @@ const ga = createEvolution(42);
       <p class="ga-run-state" data-ga-run-state>单步观察，或主动开始连续演化。</p>
     </div>
   </section>}
-  <noscript><p class="noscript-note">当前展示默认计算结果。启用 JavaScript 后可以选择节点、调整边权和运行演化。</p></noscript>
 </lab-workbench>
 
 <script>
@@ -194,7 +200,10 @@ const ga = createEvolution(42);
         root.querySelectorAll<HTMLButtonElement>('[data-pick]').forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
         update();
       }, events));
+      query('.graph').setAttribute('aria-label', '六节点路径图。可聚焦节点，按回车或空格选择。青色线表示当前最短路径。');
       root.querySelectorAll<SVGGElement>('[data-node]').forEach((node) => {
+        node.setAttribute('role', 'button');
+        node.setAttribute('tabindex', '0');
         const selectNode = () => { (pick === 'start' ? start : end).value = node.dataset.node!; update(); };
         node.addEventListener('click', selectNode, events);
         node.addEventListener('keydown', (event) => {

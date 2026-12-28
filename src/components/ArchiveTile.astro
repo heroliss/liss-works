@@ -34,9 +34,8 @@ if (project.tags.some(tag => tag.startsWith('.NET'))) filterTags.add('.NET');
 const poses = [[1.6,-2.2,-.4], [2.2,1.8,.3], [1.2,-1.4,-.2], [2,2.4,.4], [1.6,-2.6,-.3], [2.4,1.4,.2]] as const;
 const [restX, restY, restZ] = poses[index % poses.length] ?? poses[0];
 const href = sitePath(`/projects/${project.slug}/`);
-const backdrop = sitePath((project.cover.srcset?.split(',').map(entry => entry.trim().split(/\s+/)).find(([, size]) => size === '320w')?.[0]) ?? project.cover.src);
 const style = `${projectWorldStyle(project.slug)};--atlas-image-ratio:${project.cover.width}/${project.cover.height};--atlas-rest-x:${restX}deg;--atlas-rest-y:${restY}deg;--atlas-rest-z:${restZ}deg`;
-const searchText = `${project.name} ${project.repo} ${project.summary} ${project.category} ${project.tags.join(' ')} ${signature.direction} ${signature.principle} ${signature.highlights.join(' ')}${featured ? ' 重点项目 代表作 featured' : ''}`;
+const searchText = `${project.name} ${project.repo} ${project.slug} ${project.summary} ${project.category} ${project.status} ${Array.from(filterTags).join(' ')} ${signature.direction} ${signature.principle} ${signature.highlights.join(' ')}${featured ? ' 重点项目 代表作 featured' : ''}`;
 ---
 <article class="atlas-item" style={style} data-atlas-item={project.slug} data-project-card
   data-group={project.group} data-featured={featured ? 'true' : 'false'} data-tags={Array.from(filterTags).join('|')}
@@ -51,7 +50,7 @@ const searchText = `${project.name} ${project.repo} ${project.summary} ${project
     <a class="atlas-tile-link" data-atlas-project-link href={href} aria-label={featured ? `${project.name}（重点项目）` : project.name}>
       <div class="atlas-tile-camera">
         <div class="atlas-tile-plane" data-atlas-tilt>
-          <div class="atlas-tile-shot" style={`--shot:url("${backdrop}")`}>
+          <div class="atlas-tile-shot" data-adaptive-cover>
             <MediaImage image={project.cover} sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1100px) 45vw, 30vw"/>
             {featured && <span class="atlas-tile-featured" aria-hidden="true"><Icon name="star" size={12}/>重点项目</span>}
           </div>

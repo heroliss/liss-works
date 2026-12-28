@@ -48,7 +48,7 @@ const callout = ({ x, top, bottom }: { x: [number, number]; top?: number; bottom
  <div class="px-stage">
   <noscript>
     <style is:inline>
-      .px-lab .px-rail, .px-lab .px-layer, .px-lab .px-socket, .px-lab .px-sheen { display:none; }
+      .px-lab .px-rail, .px-lab .px-layer, .px-lab .px-socket, .px-lab .px-sheen, .px-lab .px-expand { display:none; }
       .px-lab .px-window { transform:none; }
       .px-lab .px-float { animation:none; }
     </style>
@@ -71,6 +71,7 @@ const callout = ({ x, top, bottom }: { x: [number, number]; top?: number; bottom
      <span class="px-shadow" aria-hidden="true"></span>
      <div class="px-screen">
       {shots.map(shot => { const item = image(shot); return <img class="px-base" data-px-base={shot} data-on={on(shot === initial.shot)} aria-hidden={shot === initial.shot ? undefined : 'true'} src={sitePath(item.src)} srcset={srcset(item)} sizes={sizes} width={item.width} height={item.height} alt={item.alt} loading="lazy" decoding="async"/>; })}
+      <button type="button" class="px-expand" data-px-expand aria-label="放大查看当前盘序截图"></button>
       {panxuLayers.map(layer => <span class="px-socket" data-px-socket={layer.id} data-step={layer.step} data-on={on(layer.step === initial.id)} style={`${place(layer.rect)};--d:${layer.delay}ms`} aria-hidden="true"></span>)}
       {panxuLayers.map(layer => { const item = image(stepOf(layer.step).shot); const point = pointOf(layer.group); return (
        <button type="button" class="px-layer" data-px-layer={layer.id} data-step={layer.step} data-group={layer.group} data-shot={stepOf(layer.step).shot} data-tone={point.tone} data-on={on(layer.step === initial.id)} inert={layer.step !== initial.id} aria-label={`查看原图。${point.label}。${point.note}`} style={`${place(layer.rect)};--z:${layer.depth}px;--d:${layer.delay}ms`}>

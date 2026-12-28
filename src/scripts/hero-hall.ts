@@ -87,7 +87,7 @@ export function setupHeroHall({ signal, preference }: Options): () => void {
       const context = canvas.getContext('webgl2', { antialias: true, powerPreference: 'high-performance' });
       if (!context) { fail(); return; }
       canvas.hidden = false; root.dataset.glReady = 'true';
-      engine = createHallEngine(T, { Reflector: reflector.Reflector, EffectComposer: composer.EffectComposer, RenderPass: renderPass.RenderPass, UnrealBloomPass: bloom.UnrealBloomPass, OutputPass: output.OutputPass }, canvas, context, items);
+      engine = createHallEngine(T, { Reflector: reflector.Reflector, EffectComposer: composer.EffectComposer, RenderPass: renderPass.RenderPass, UnrealBloomPass: bloom.UnrealBloomPass, OutputPass: output.OutputPass }, canvas, context, items, request);
       engine.resize(); request();
     } catch { fail(); }
     finally { loading = false; }

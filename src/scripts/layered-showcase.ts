@@ -198,6 +198,11 @@ export function setupLayeredShowcase(config: LayeredShowcaseConfig, { signal, pr
     }, { signal: on });
   });
 
+  zooms.forEach(zoom => zoom.addEventListener('click', takeOver, { signal: on }));
+  root.querySelector<HTMLButtonElement>(`[data-${p}-expand]`)?.addEventListener('click', () => {
+    zooms.find(zoom => !zoom.hidden)?.click();
+  }, { signal: on });
+
   layers.forEach(layer => {
     const group = layer.dataset.group ?? null;
     layer.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch') setHot(group); }, { signal: on });
@@ -205,7 +210,6 @@ export function setupLayeredShowcase(config: LayeredShowcaseConfig, { signal, pr
     layer.addEventListener('focus', () => setHot(group), { signal: on });
     layer.addEventListener('blur', () => setHot(null), { signal: on });
     layer.addEventListener('click', () => {
-      takeOver();
       const shot = layer.dataset.shot ?? '';
       zooms.find(zoom => zoom.dataset[zoomAttr] === shot)?.click();
     }, { signal: on });

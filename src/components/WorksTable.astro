@@ -7,10 +7,10 @@ import { getProjectWorld } from '../data/project-worlds';
 import { sitePath } from '../lib/site-path';
 import '../styles/works-table.css';
 interface Props { id?: string; title?: string; intro?: string; down?: { href: string; label: string } }
-const { id = 'start', title = '工程库', intro, down = { href: '#atlas-filters', label: '向下，筛选与浏览全部工程' } } = Astro.props;
+const { id = 'start', title = '工程库', intro, down = { href: '#atlas-filters', label: '浏览全部工程' } } = Astro.props;
 const ordered = prioritizeProjects(projects);
-const variant = (cover: { src: string; srcset?: string }) => {
-  const entry = cover.srcset?.split(',').map(value => value.trim().split(/\s+/)).find(([, size]) => size === '640w');
+const variant = (cover: { src: string; srcset?: string }, width: number) => {
+  const entry = cover.srcset?.split(',').map(value => value.trim().split(/\s+/)).find(([, size]) => size === `${width}w`);
   return sitePath(entry?.[0] ?? cover.src);
 };
 // Three staggered rows; the second copy makes the endless drift seamless.
@@ -19,7 +19,8 @@ const counts = Object.fromEntries(groups.map(group => [group.id, projects.filter
 const randomPool = ordered.map(project => sitePath(`/projects/${project.slug}/`));
 ---
 <section class="works-table" id={id} data-works-table aria-labelledby="works-table-title">
-  <div class="works-table__fade"><div class="works-table__scene" data-table-scene aria-label="作品桌面：全部工程的截图平铺在一张倾斜的桌面上，移动指针倾斜桌面，拖动平移，悬停或聚焦的作品会立起来。">
+  <!-- The animated prints repeat the full links in the keyboard-accessible list below. -->
+  <div class="works-table__fade"><div class="works-table__scene" data-table-scene aria-hidden="true">
     <div class="works-table__plane" data-table-plane>
       {rows.map((row, rowIndex) => <div class="works-table__row" data-table-row={rowIndex} style={`--row:${rowIndex}`}>
         {[0, 1].map(copy => <div class="works-table__run" data-table-run={copy} aria-hidden={copy === 1 ? 'true' : undefined}>
@@ -27,9 +28,9 @@ const randomPool = ordered.map(project => sitePath(`/projects/${project.slug}/`)
             const world = getProjectWorld(project.slug);
             const featured = isFeaturedProject(project.slug);
             return (
-              <a class="works-table__card" href={sitePath(`/projects/${project.slug}/`)} data-table-card={project.slug} data-group={project.group} data-featured={featured ? 'true' : undefined} tabindex={copy === 1 ? -1 : undefined} style={`--tone:${world.accent}`} data-project-enter>
+              <a class="works-table__card" href={sitePath(`/projects/${project.slug}/`)} data-table-card={project.slug} data-group={project.group} data-featured={featured ? 'true' : undefined} tabindex="-1" style={`--tone:${world.accent}`} data-project-enter>
                 <span class="works-table__lift">
-                  <span class="works-table__shot" style={`--shot:url("${variant(project.cover)}")`}><img src={variant(project.cover)} width={project.cover.width} height={project.cover.height} alt="" loading={rowIndex === 0 && copy === 0 ? 'eager' : 'lazy'} decoding="async" draggable="false"/>{featured && <span class="works-table__star" aria-hidden="true"><Icon name="star" size={11}/></span>}</span>
+                  <span class="works-table__shot" data-adaptive-cover><img src={variant(project.cover, 320)} srcset={`${variant(project.cover, 320)} 1x, ${variant(project.cover, 640)} 2x`} width={project.cover.width} height={project.cover.height} alt="" loading="lazy" decoding="async" draggable="false"/>{featured && <span class="works-table__star" aria-hidden="true"><Icon name="star" size={11}/></span>}</span>
                   <span class="works-table__tag"><strong>{project.name.split(' · ')[0]}</strong><small>{project.category}</small></span>
                 </span>
               </a>
@@ -42,13 +43,13 @@ const randomPool = ordered.map(project => sitePath(`/projects/${project.slug}/`)
   <div class="works-table__copy">
     <p class="works-table__kicker">{projects.length} 个工程 · {featuredWorks.length} 件重点 · {groups.length} 个方向</p>
     <h1 id="works-table-title"><span class="works-table__accent">{title}</span></h1>
-    <p class="works-table__intro">{intro ?? '游戏、工具、AI 与图形实验，完整作品和正在生长的原型都摊在这张桌上。拖动桌面探索，点亮「重点项目」或任一方向快速聚焦。'}</p>
+    <p class="works-table__intro">{intro ?? '这里收录了游戏、工具和交互实验，既有完整作品，也有开发中的原型。'}</p>
     <div class="works-table__groups" role="group" aria-label="按重点项目或方向筛选并点亮作品">
       <a class="works-table__featured-pill" href={sitePath('/projects/?group=featured')} data-table-group="featured" style="--tone:#f5c96b"><Icon name="star" size={13}/>重点项目<small>{featuredWorks.length}</small></a>
       {groups.map(group => <a href={sitePath(`/projects/?group=${group.id}`)} data-table-group={group.id} style={`--tone:${group.tone}`}><i aria-hidden="true"></i>{group.short}<small>{counts[group.id]}</small></a>)}
     </div>
     <div class="works-table__actions">
-      <a class="works-table__primary" href="#atlas-filters">逐个浏览 <Icon name="down" size={18}/></a>
+      <a class="works-table__primary" href="#atlas-filters">搜索与筛选 <Icon name="down" size={18}/></a>
       <button type="button" class="works-table__dice" data-table-random data-pool={JSON.stringify(randomPool)}><Icon name="play" size={16}/>随便看一个</button>
       <button type="button" class="works-table__motion" data-table-motion aria-pressed="false"><Icon name="pause" size={15}/><span data-table-motion-label>暂停漂移</span></button>
     </div>

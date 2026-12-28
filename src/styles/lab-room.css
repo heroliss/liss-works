@@ -73,6 +73,7 @@
 .lab-room .workbench .matrix-copy h3 { color:var(--lab-ink); font-size:32px; font-weight:500; line-height:1.4; letter-spacing:-.035em; }
 .lab-room .workbench .matrix-note,.lab-room .workbench .matrix-tip { margin:16px 0 0; color:var(--lab-muted); font-size:16px; line-height:1.85; }
 .lab-room .workbench .matrix-tip { color:#c8d6d1; }
+.lab-room .workbench .matrix-evidence { min-width:0; }
 .lab-room .workbench .matrix-heading { display:flex; justify-content:flex-end; margin-bottom:13px; }
 .lab-room .workbench .matrix-heading label { display:flex; align-items:center; gap:14px; }
 .lab-room .workbench .matrix-heading select { width:auto; }
@@ -170,11 +171,12 @@ html[data-motion-paused=true] .lab-room .ga-bar { transition:none; }
   .lab-room .workbench .route-result { padding:21px 0; }
   .lab-room .workbench .route-sequence { font-size:26px; }
   .lab-room .workbench .graph-settings { border-top:1px solid #45615a; padding-top:22px; }
-  .lab-room .workbench .matrix-section { grid-template-columns:1fr; gap:22px; margin-top:53px; }
+  .lab-room .workbench .matrix-section { grid-template-columns:minmax(0,1fr); gap:22px; margin-top:53px; }
   .lab-room .workbench .matrix-copy h3 { font-size:28px; }
   .lab-room .workbench .matrix-heading { justify-content:flex-start; }
   .lab-room .workbench .matrix-heading label { flex-direction:row; }
-  .lab-room .workbench .distance-matrix :is(th,td) { padding:12px 7px; font-size:16px; }
+  .lab-room .workbench .distance-matrix { min-width:0; width:100%; }
+  .lab-room .workbench .distance-matrix :is(th,td) { padding:12px clamp(3px,1.2vw,7px); font-size:clamp(14px,4.2vw,16px); }
   .lab-room .workbench .evolution-section { display:block; margin-top:76px; }
   .lab-room .workbench .evolution-copy { max-width:none; }
   .lab-room .workbench .evolution-copy > p { font-size:16px; margin-top:19px; }

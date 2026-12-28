@@ -103,12 +103,12 @@ function hazeTexture(T: T) {
 }
 
 /**
- * The five featured works as a floating constellation over a mirror floor. The
+ * The featured works as a floating constellation over a mirror floor. The
  * selected work stands large at the front; the others drift around it at their
  * own depths. Selecting another work brings it forward and the rest re-settle.
  * A wide glow behind the scene takes on the selected work's colour.
  */
-export function createHallEngine(T: T, A: HallAddons, canvas: HTMLCanvasElement, context: WebGL2RenderingContext, items: HallItem[]): HallEngine {
+export function createHallEngine(T: T, A: HallAddons, canvas: HTMLCanvasElement, context: WebGL2RenderingContext, items: HallItem[], requestDraw: () => void): HallEngine {
   let renderer: Three.WebGLRenderer;
   try { renderer = new T.WebGLRenderer({ canvas, context, antialias: true, powerPreference: 'high-performance' }); }
   catch (error) { context.getExtension('WEBGL_lose_context')?.loseContext(); throw error; }
@@ -229,6 +229,8 @@ export function createHallEngine(T: T, A: HallAddons, canvas: HTMLCanvasElement,
       const imageAspect = image.width / Math.max(1, image.height), aspect = baseW / baseH;
       if (imageAspect > aspect) screenMesh.scale.set(1, aspect / imageAspect, 1); else screenMesh.scale.set(imageAspect / aspect, 1, 1);
       keep(texture); face.map = texture; face.color.setScalar(1); face.needsUpdate = true;
+      // A paused hall has no animation loop to pick up the newly loaded texture.
+      requestDraw();
     });
   });
 

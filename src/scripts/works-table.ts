@@ -142,7 +142,9 @@ export function setupWorksTable({ signal, preference }: Options): () => void {
       if (!filter) return;
       event.preventDefault();
       const already = filter.getAttribute('aria-pressed') === 'true';
-      (already ? document.querySelector<HTMLButtonElement>('[data-group-filter="all"]') ?? filter : filter).click();
+      const selected = already ? document.querySelector<HTMLButtonElement>('[data-group-filter="all"]') ?? filter : filter;
+      selected.click();
+      selected.focus({ preventScroll: true });
       document.querySelector('#atlas-filters')?.scrollIntoView({ behavior: preference.matches ? 'auto' : 'smooth', block: 'start' });
     }, { signal: events.signal });
   });
@@ -151,7 +153,7 @@ export function setupWorksTable({ signal, preference }: Options): () => void {
     const items = Array.from(document.querySelectorAll<HTMLElement>('[data-atlas-item]'));
     if (!items.length) return;
     const visible = new Set(items.filter(item => !item.hidden).map(item => item.dataset.atlasItem));
-    const filtering = visible.size > 0 && visible.size < items.length;
+    const filtering = visible.size < items.length;
     if (filtering) root.dataset.filtering = 'true'; else delete root.dataset.filtering;
     root.querySelectorAll<HTMLElement>('[data-table-card]').forEach(card => { card.dataset.match = String(!filtering || visible.has(card.dataset.tableCard)); });
     root.querySelectorAll<HTMLElement>('[data-table-group]').forEach(chip => {
@@ -166,7 +168,9 @@ export function setupWorksTable({ signal, preference }: Options): () => void {
     let pool: string[] = [];
     try { pool = JSON.parse((event.currentTarget as HTMLElement).dataset.pool ?? '[]'); } catch { pool = []; }
     // In the library, jump to a random visible card on the page; elsewhere open a random project.
-    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-atlas-item]')).filter(card => !card.hidden);
+    const allCards = Array.from(document.querySelectorAll<HTMLElement>('[data-atlas-item]'));
+    const cards = allCards.filter(card => !card.hidden);
+    if (allCards.length && !cards.length) return;
     if (cards.length) {
       const candidates = cards.length > 1 ? cards.filter(card => card.dataset.atlasItem !== lastPicked) : cards;
       const card = candidates[Math.floor(Math.random() * candidates.length)];

@@ -191,9 +191,7 @@
  .detail-page[data-project-world="dubforge"] .compact-flow{display:block}
  .detail-page[data-project-world="dubforge"] .project-stack{grid-template-columns:1fr;gap:12px}
  .detail-page[data-project-world="dubforge"] .usage-grid{grid-template-columns:1fr;gap:32px}
- .detail-page:is([data-project-world="ssframework"],[data-project-world="dubforge"],[data-project-world="outpost"],[data-project-world="nomadworkshop"],[data-project-world="gomoku"]) .engineering-topic--media,
- .detail-page:is([data-project-world="ssframework"],[data-project-world="dubforge"],[data-project-world="outpost"],[data-project-world="nomadworkshop"],[data-project-world="gomoku"]) .engineering-topic--beat-1.engineering-topic--media,
- .detail-page:is([data-project-world="ssframework"],[data-project-world="dubforge"],[data-project-world="outpost"],[data-project-world="nomadworkshop"],[data-project-world="gomoku"]) .engineering-topic--beat-2.engineering-topic--media{display:grid;grid-template-columns:minmax(0,1fr);width:100%;gap:28px;margin:0 0 65px}
+ .detail-page:is([data-project-world="ssframework"],[data-project-world="dubforge"],[data-project-world="outpost"],[data-project-world="nomadworkshop"],[data-project-world="gomoku"]) .engineering-topic.engineering-topic--media{display:grid;grid-template-columns:minmax(0,1fr);width:100%;gap:28px;margin:0 0 65px}
  .detail-page:is([data-project-world="ssframework"],[data-project-world="dubforge"],[data-project-world="outpost"],[data-project-world="nomadworkshop"],[data-project-world="gomoku"]) .engineering-topic--media .engineering-copy,
  .detail-page[data-project-world="dubforge"] .engineering-topic--beat-2.engineering-topic--media .engineering-copy{display:block;margin:0;max-width:100%}
  .detail-page[data-project-world="dubforge"] :is(.engineering-topic--media,.engineering-topic--beat-1.engineering-topic--media,.engineering-topic--beat-2.engineering-topic--media) .engineering-media{width:100%;margin:0;order:0}
