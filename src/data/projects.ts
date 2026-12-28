@@ -86,6 +86,7 @@ const panxu = [
   panxuImage('05-cleanup-result.png', '清理结果', '实际释放与回收站占用', '处理完 24 项，演练环境实际释放 4.5 GB。回收站里的 760 MB 仍占空间。'),
   panxuImage('06-space-treemap.png', '空间分析', '磁盘占用图和文件夹树', '空间分析用方块面积表示占用大小。沿文件夹树逐层展开，可以查到具体位置。'),
   panxuImage('07-duplicate-files.png', '重复文件', '内容比对与工程引用进度', '16 个同大小候选文件已比对完，确认 7 组内容相同的文件。工程引用另有 1 处缺口。'),
+  panxuImage('14-local-preview.png', '本机预览', '同一张图的相机目录和备份位置', '点开缩略图核对副本位置。示例里的两份图片内容相同，一份在相机目录，一份是保存在另一块盘上的备份。'),
   panxuImage('08-startup-items.png', '开机与服务', '开机启动项和程序路径', '开机启动列表标出开关状态、发布者和程序路径，方便判断哪些应用需要随系统启动。'),
   panxuImage('09-junk-rules.png', '垃圾清理', '缓存与临时文件的清理规则', '垃圾清理把需要单独选择、暂不可处理的项目分别列出。展开一项可核对规则和大小。'),
   panxuImage('10-operation-history.png', '操作记录', '清理与复核记录', '操作记录把永久清理、移入回收站和 AI 复核分开记下，可按时间、类型或文件名查找。'),
@@ -287,7 +288,7 @@ export const projects: Project[] = [
     status: 'Windows 10 / 11 · x64', tags: ['Windows', '磁盘清理', '重复文件', 'AI', 'Python', 'WebView2'],
     features: [
       { title: '沿着占用图找大户', body: '从磁盘逐层展开到具体文件夹，查看缓存、旧安装包和开发工具占用。体检结果会同步到各工具页。' },
-      { title: '看副本还在哪里用', body: '查重会比对文件内容，另外标出工程引用和跳过的位置。对用途拿不准的副本，可以先保留。' },
+      { title: '看副本还在哪里用', body: '先看图片、文本摘录或 ZIP 目录，再对照每份副本的位置。盘序会标出已找到的工程引用和跳过的位置。' },
       { title: '核对每一项的去向', body: '预计直接释放、移入回收站和系统设置变更分别显示。需要额外解释时，可以用本机模型或云端服务复核。' },
     ],
     usage: [
@@ -295,7 +296,7 @@ export const projects: Project[] = [
       { title: '用模拟文件试一次', body: '在 PanXu.exe 所在的文件夹里打开 PowerShell，运行下面的命令。确认窗口顶部有「演练环境」提示，再试着体检、勾选和清理。演练使用模拟账号和回答，请勿填写真实密钥。', code: '.\\PanXu.exe --sandbox', language: 'PowerShell' },
       { title: '回到自己的电脑', body: '正常启动后选好磁盘，点「一键体检」。默认会请求管理员权限，取消提示后仍能做普通检查。按 Ctrl+K 搜索「C 盘满了」等问题。「设置 → 关于与更新」里可以找到离线指南和新版下载。' },
     ],
-    note: '画面取自盘序的一次演练，磁盘、文件和 AI 回复均为模拟数据，演练目录显示为示例路径。空间数字仅反映这次演练。',
+    note: '画面取自盘序的演练环境，磁盘、文件和 AI 回复均为模拟数据，演练目录显示为示例路径。空间数字只对应图中的演练。',
     source: 'https://github.com/heroliss/panxu', docs: 'https://github.com/heroliss/panxu#readme',
     download: {
       repository: 'heroliss/panxu',
