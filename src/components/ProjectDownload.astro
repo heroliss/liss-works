@@ -4,10 +4,12 @@ import Icon from './Icon.astro';
 import { latestReleaseUrl, type ResolvedRelease } from '../lib/github-release';
 import snapshotData from '../data/release-snapshots.json';
 
-interface Props { download: NonNullable<Project['download']>; compact?: boolean; }
-const { download, compact = false } = Astro.props;
+interface Props { download: NonNullable<Project['download']>; compact?: boolean; source?: string; }
+const { download, compact = false, source } = Astro.props;
 const snapshots = snapshotData.releases as Record<string, ResolvedRelease | undefined>;
 const snapshot = snapshots[download.repository.toLowerCase()];
+const packages = Boolean(download.installerPattern) && !compact;
+const installer = snapshot?.installer;
 const assetName = snapshot ? decodeURIComponent(snapshot.url.split('/').pop() ?? '') : '';
 const href = snapshot ? snapshot.url : latestReleaseUrl(download);
 const initialLabel = snapshot
@@ -21,24 +23,67 @@ const initialAria = snapshot
   : '查看最新 Windows 版';
 ---
 <div
-  class:list={['release-download', { 'release-download--compact': compact }]}
+  class:list={['release-download', { 'release-download--compact': compact, 'release-packages': packages }]}
   data-release-download
   data-repository={download.repository}
   data-asset-pattern={download.assetPattern}
+  data-installer-pattern={packages ? download.installerPattern : undefined}
   data-compact={compact ? 'true' : 'false'}
   data-has-snapshot={snapshot ? 'true' : 'false'}
   data-state={snapshot ? 'resolved' : 'initial'}
 >
-  <a
-    class:list={['button', { secondary: compact }]}
-    href={href}
-    target={snapshot ? undefined : '_blank'}
-    rel="noopener noreferrer"
-    data-release-link
-    aria-label={initialAria}
-  >
-    <span data-release-label>{initialLabel}</span><Icon name="download" size={compact ? 17 : 18}/>
-  </a>
-  <span class="release-meta" data-release-meta role="status" aria-live="polite">{initialMeta}</span>
+  {packages ? (
+    <>
+      <div class="package-options">
+        <a class="button" data-installer-link hidden={!installer} href={installer?.url}>
+          <Icon name="download" size={18}/>
+          <span>下载安装版<small data-installer-size>{installer && `EXE · ${installer.sizeLabel}`}</small></span>
+        </a>
+        <a class:list={['button', { secondary: Boolean(installer) }]} data-release-link href={href} rel="noopener noreferrer">
+          <Icon name="download" size={18}/>
+          <span>
+            <span data-release-label>{snapshot ? '下载免安装版' : '查看最新版本'}</span>
+            <small data-portable-size>{snapshot ? `ZIP · ${snapshot.sizeLabel}` : 'GitHub'}</small>
+          </span>
+        </a>
+      </div>
+      <div class="package-details">
+        <span data-release-meta role="status" aria-live="polite">{snapshot?.version ?? 'Windows x64'}</span>
+        <a href="#usage">安装与演练</a>
+        <a data-release-notes href={snapshot?.releaseUrl ?? latestReleaseUrl(download)} target="_blank" rel="noopener noreferrer">发布说明与校验</a>
+        {source && <a href={source} target="_blank" rel="noopener noreferrer">查看源码</a>}
+      </div>
+    </>
+  ) : (
+    <>
+      <a
+        class:list={['button', { secondary: compact }]}
+        href={href}
+        target={snapshot ? undefined : '_blank'}
+        rel="noopener noreferrer"
+        data-release-link
+        aria-label={initialAria}
+      >
+        <span data-release-label>{initialLabel}</span><Icon name="download" size={compact ? 17 : 18}/>
+      </a>
+      <span class="release-meta" data-release-meta role="status" aria-live="polite">{initialMeta}</span>
+    </>
+  )}
 </div>
+<style>
+  .release-packages { width: min(100%, 350px); gap: 5px; }
+  .package-options { width: 100%; display: grid; gap: 10px; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .package-options .button { padding: 11px 6px; gap: 9px; text-align: left; line-height: 1.45; }
+  .package-options .button[hidden] { display: none; }
+  .package-options small { display: block; margin-top: 3px; font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .package-details { display: flex; align-items: center; gap: 2px 16px; flex-wrap: wrap; color: var(--muted); font-size: 13px; }
+  .package-details span { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .package-details a { display: inline-flex; align-items: center; min-height: 40px; color: var(--ink); text-underline-offset: 4px; }
+  .package-details a:is(:hover,:focus-visible) { text-decoration: underline; }
+  @media (max-width: 380px) {
+    .package-options { gap: 6px; }
+    .package-options .button { gap: 5px; font-size: 13px; }
+    .package-details { gap: 2px 9px; }
+  }
+</style>
 <script>import '../scripts/downloads';</script>

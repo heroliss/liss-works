@@ -6,7 +6,7 @@ Liss 的游戏、开发工具与交互实验作品集，使用 Astro、TypeScrip
 
 - 24 个作品的说明、真实截图、技术细节、源码与可用下载入口。
 - 首页五项重点作品：盘序、DubForge、SSFramework、玻璃海与 Gomoku；Outpost 保留在中部游戏区，NomadWorkshop 仍在工程库中。
-- 首页的盘序展区就是盘序的真实窗口：四个步骤（一键体检、分成三组、讲清楚、清理并记下）里，被说到的部分从截图上浮起来，悬停看说明，点一下看原图；切换步骤时页面不会跳动。数字与截图来自真实盘序在演练环境中的一次体检。
+- 首页和盘序详情页共用体检结果、重复文件、勾选依据、清理结果四个画面。数字取自一次演练，脚本模拟 AI 回复。切换画面可看说明，点「看原图」可查看完整截图。
 - 盘序、DubForge 与 SSFramework 的详情页用首页的同一个特殊展示开场；玻璃海详情页以同一片水面开场。
 - 首页中部展示 Liss Blocks 的真实落块棋盘与轻量绘制氛围，底部 NomadWorkshop 展示保留。
 - 玻璃海首页以填色轮廓绘制的伪3D海岛、水面与倒影组成独立展位，支持平缓的鼠标转向、涟漪、时光选择和暂停；不使用3D模型或截图投影。详情保留五张实机截图，无视频。
@@ -14,7 +14,7 @@ Liss 的游戏、开发工具与交互实验作品集，使用 Astro、TypeScrip
 - 各项目使用固定身份配色，首页、工程库和详情同步；源码检查约束颜色唯一性和实色表面对比度，图片上的最终效果仍通过浏览器验收。
 - 交互实验包含可操作的路径算法、遗传演化与网页工具；关于页呈现创作工作室。
 
-截图和文案以实际项目为准，不为尚未公开的项目添加源码、下载或体验地址。Windows 下载自动解析 GitHub 最新正式 Release，失败时保留发布页入口。
+截图和文案以实际项目为准，不为尚未公开的项目添加源码、下载或体验地址。Windows 下载自动解析 GitHub 最新正式 Release。盘序的安装版与免安装版来自同一份发布记录，按钮显示各自的包大小。接口不可用时保留构建快照，无快照时提供发布页入口。
 
 ## 本地开发
 
@@ -35,6 +35,10 @@ npm run test:releases
 npm run test:atoll
 npm run test:atoll-transfer
 npm run test:palette
+npm run test:panxu
+npm run test:atlas
+npm run test:cost-chart
+npm run test:featured
 $env:SITE_BASE = '/liss-works/'
 $env:SITE_URL = 'https://heroliss.github.io'
 npm run build

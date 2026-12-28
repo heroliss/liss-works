@@ -6,17 +6,37 @@ document.querySelectorAll<HTMLElement>('[data-release-download]').forEach(async 
   const metadata = entry.querySelector<HTMLElement>('[data-release-meta]');
   if (!link || !label || !metadata) return;
   const compact = entry.dataset.compact === 'true';
+  const installerPattern = entry.dataset.installerPattern;
   const hasSnapshot = entry.dataset.hasSnapshot === 'true';
   entry.setAttribute('aria-busy', 'true');
   try {
     const release = await resolveLatestRelease({
       repository: entry.dataset.repository ?? '',
       assetPattern: entry.dataset.assetPattern ?? '',
+      installerPattern,
     });
     if (release) {
-      const assetName = decodeURIComponent(release.url.split('/').pop() ?? '');
       link.href = release.url;
       link.removeAttribute('target');
+      if (installerPattern) {
+        const installer = entry.querySelector<HTMLAnchorElement>('[data-installer-link]')!;
+        const setupSize = entry.querySelector<HTMLElement>('[data-installer-size]')!;
+        const zipSize = entry.querySelector<HTMLElement>('[data-portable-size]')!;
+        const notes = entry.querySelector<HTMLAnchorElement>('[data-release-notes]')!;
+        // Refresh both choices together. A ZIP-only release must retire the previous setup link.
+        installer.hidden = !release.installer;
+        if (release.installer) installer.href = release.installer.url;
+        else installer.removeAttribute('href');
+        setupSize.textContent = release.installer ? `EXE · ${release.installer.sizeLabel}` : '';
+        link.classList.toggle('secondary', Boolean(release.installer));
+        label.textContent = '下载免安装版';
+        zipSize.textContent = `ZIP · ${release.sizeLabel}`;
+        notes.href = release.releaseUrl;
+        metadata.textContent = release.version;
+        entry.dataset.state = 'resolved';
+        return;
+      }
+      const assetName = decodeURIComponent(release.url.split('/').pop() ?? '');
       label.textContent = compact ? `下载 ${release.version}` : `下载 Windows 版 · ${release.version}`;
       metadata.textContent = !compact && assetName
         ? `${assetName} · ${release.sizeLabel}`
@@ -34,7 +54,7 @@ document.querySelectorAll<HTMLElement>('[data-release-download]').forEach(async 
   if (hasSnapshot) return;
   link.target = '_blank';
   label.textContent = '查看最新版本';
-  metadata.textContent = '前往 GitHub 下载';
+  if (!installerPattern) metadata.textContent = '前往 GitHub 下载';
   entry.dataset.state = 'fallback';
 });
 

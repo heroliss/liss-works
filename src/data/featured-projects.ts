@@ -42,8 +42,8 @@ export const homeFeaturedWorks: readonly HomeFeaturedWorkMeta[] = [
     slug: 'panxu',
     shortName: '盘序',
     homeAnchor: '#panxu',
-    hook: '让 AI 帮你判断文件能不能删',
-    highlight: '63 项规则 + AI 复核，绿色免安装可回退',
+    hook: 'C 盘快满了，先看哪些能清',
+    highlight: '多盘体检、重复文件比对与可选的 AI 复核',
   },
   {
     slug: 'china-house-price-map',

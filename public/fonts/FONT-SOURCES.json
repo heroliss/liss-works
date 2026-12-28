@@ -186,14 +186,14 @@
     {
       "path": "site/public/fonts/noto-sans-sc-subset.woff2",
       "url": "/fonts/noto-sans-sc-subset.woff2",
-      "bytes": 410896,
-      "sha256": "40970b99a2d95932d07a5bcd62af20ff36d3a030ac0d80171a9dac858cedd536",
+      "bytes": 409040,
+      "sha256": "9b48cd729480e0f65539e2fc4fd8c909a30c89fb67512db40a5b1eead3b64ba7",
       "family": "Noto Sans SC",
       "source": "C:\\Windows\\Fonts\\NotoSansSC-VF.ttf",
       "source_sha256": "763146584cf0710223441356b4395e279021b0806c196614377a7a0174ae074a",
       "source_bytes": 17773244,
-      "requested_codepoints": 1457,
-      "included_codepoints": 1459,
+      "requested_codepoints": 1450,
+      "included_codepoints": 1452,
       "missing_cjk": [],
       "roundtrip_decode_verified": true
     }

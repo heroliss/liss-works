@@ -1,3 +1,5 @@
+import type { ReleaseConfig } from '../lib/github-release';
+
 export type ProjectGroup = 'games' | 'tools' | 'ai-data' | 'graphics';
 
 export interface GalleryImage {
@@ -25,7 +27,7 @@ export interface Project {
   note?: string;
   source?: string;
   demo?: string;
-  download?: { repository: string; assetPattern: string };
+  download?: ReleaseConfig;
   docs?: string;
   cover: GalleryImage;
   gallery: GalleryImage[];

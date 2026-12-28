@@ -13,6 +13,7 @@ function projectDownload(repository) {
 const outpost = projectDownload('heroliss/Outpost');
 const opengl = projectDownload('heroliss/LearnOpengl');
 const aoe = projectDownload('heroliss/aoe4-flow');
+const panxu = projectDownload('heroliss/panxu');
 
 function asset(config = outpost, name = 'Outpost-Windows-x64.zip', size = 80_438_371, version = 'v2026.10.24', extra = {}) {
   return { name, state: 'uploaded', size, browser_download_url: `https://github.com/${config.repository}/releases/download/${encodeURIComponent(version)}/${encodeURIComponent(name)}`, ...extra };
@@ -71,6 +72,60 @@ test('restored desktop projects follow versioned formal packages with version an
       }
     }
   }
+});
+
+test('PanXu selects a unique installer and portable package from the same formal release', () => {
+  const tag_name = 'v3.1.0';
+  const upload = (name, version = tag_name) => asset(panxu, name, 19 * 1024 ** 2, version);
+  const zip = upload('PanXu-3.1.0-win-x64.zip');
+  const setup = upload('PanXu-3.1.0-setup-x64.exe');
+  const parse = (...assets) => parseLatestRelease(payload(assets, { tag_name }), panxu);
+  const release = parse(setup, upload('PanXu-3.1.0-SHA256SUMS.txt'), zip);
+  assert.equal(release.url, zip.browser_download_url);
+  assert.equal(release.installer.url, setup.browser_download_url);
+  assert.equal(release.installer.sizeLabel, '19 MiB');
+  assert.equal(release.releaseUrl, 'https://github.com/heroliss/panxu/releases/tag/v3.1.0');
+  assert.equal(parse(setup), null);
+  assert.equal(parse(upload('PanXu-3.0.0-win-x64.zip'), setup), null);
+  assert.equal(parseLatestRelease(payload([zip, setup], { tag_name, prerelease: true }), panxu), null);
+  for (const other of [
+    [], [setup, setup], [upload('PanXu-3.0.0-setup-x64.exe')],
+    [upload(setup.name, 'v3.0.0')], [upload('PanXu-3.1.0-setup-arm64.exe')],
+    [{ ...setup, state: 'new' }], [{ ...setup, size: 0 }],
+    [{ ...setup, browser_download_url: setup.browser_download_url.replace('heroliss', 'other') }],
+  ]) {
+    const portable = parse(zip, ...other);
+    assert.equal(portable.url, zip.browser_download_url);
+    assert.equal(portable.installer, undefined);
+  }
+  for (const installerPattern of ['setup', '^[$']) assert.equal(latestReleaseUrl({ ...panxu, installerPattern }), '');
+});
+
+test('both PanXu links share one fetch and are checked again when read from storage', async () => {
+  const storage = memoryStorage();
+  const zip = asset(panxu, 'PanXu-2026.10.24-win-x64.zip');
+  const setup = asset(panxu, 'PanXu-2026.10.24-setup-x64.exe');
+  let calls = 0;
+  let now = 100;
+  const resolve = createReleaseResolver({ storage, now: () => now, fetch: async () => {
+    calls++;
+    return response(now === 100 ? payload([zip, setup]) : payload([asset(panxu, 'PanXu-4.1.0-win-x64.zip', 5000, 'v4.1.0')], { tag_name: 'v4.1.0' }));
+  } });
+  const [a, b] = await Promise.all([resolve(panxu), resolve(panxu)]);
+  assert.deepEqual(a, b);
+  assert.equal(a.installer.url, setup.browser_download_url);
+  assert.deepEqual(a, await resolve(panxu));
+  assert.equal(calls, 1);
+  const [key, value] = [...storage.values][0];
+  const entry = JSON.parse(value);
+  entry.release.installer.url = setup.browser_download_url.replace('github.com', 'example.invalid');
+  storage.setItem(key, JSON.stringify(entry));
+  assert.equal((await resolve(panxu)).installer, undefined);
+  now += 600_000;
+  const next = await resolve(panxu);
+  assert.equal(next.version, 'v4.1.0');
+  assert.equal(next.installer, undefined);
+  assert.equal(calls, 2);
 });
 
 test('drafts, prereleases and incomplete release metadata are rejected', () => {
