@@ -43,14 +43,14 @@
       "releaseUrl": "https://github.com/heroliss/Outpost/releases/tag/v2026.10.30"
     },
     "heroliss/panxu": {
-      "url": "https://github.com/heroliss/panxu/releases/download/v2.6.1/PanXu-2.6.1-win-x64.zip",
-      "size": 18465115,
+      "url": "https://github.com/heroliss/panxu/releases/download/v2.6.2/PanXu-2.6.2-win-x64.zip",
+      "size": 18470650,
       "sizeLabel": "17.6 MiB",
-      "version": "v2.6.1",
-      "releaseUrl": "https://github.com/heroliss/panxu/releases/tag/v2.6.1",
+      "version": "v2.6.2",
+      "releaseUrl": "https://github.com/heroliss/panxu/releases/tag/v2.6.2",
       "installer": {
-        "url": "https://github.com/heroliss/panxu/releases/download/v2.6.1/PanXu-2.6.1-setup-x64.exe",
-        "size": 18242247,
+        "url": "https://github.com/heroliss/panxu/releases/download/v2.6.2/PanXu-2.6.2-setup-x64.exe",
+        "size": 18249454,
         "sizeLabel": "17.4 MiB"
       },
       "cloud": true
