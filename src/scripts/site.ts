@@ -16,7 +16,7 @@ if (dialog && typeof dialog.showModal === 'function' && links.length) {
   let items: HTMLAnchorElement[] = [], index = 0, opener: HTMLAnchorElement | undefined;
   let zoomed = false, dragging = false, movedDuringDrag = false;
   let dragStartX = 0, dragStartY = 0, scrollLeftStart = 0, scrollTopStart = 0;
-  let touchStartX = 0, touchStartY = 0;
+  let swipeStart: Touch | undefined;
 
   function setZoom(nextZoom: boolean) {
     zoomed = nextZoom;
@@ -51,10 +51,10 @@ if (dialog && typeof dialog.showModal === 'function' && links.length) {
       image.height = Number(item.dataset.height);
     }
     image.src = item.href;
-    image.alt = item.dataset.title ?? '项目截图';
+    image.alt = thumbnail?.alt || item.dataset.title || '项目截图';
     imageSlot.replaceChildren(image);
     title.textContent = item.dataset.title ?? '';
-    caption.textContent = item.dataset.caption ?? '';
+    caption.textContent = item.dataset.caption === title.textContent ? '' : item.dataset.caption ?? '';
     count.textContent = `${index + 1} / ${items.length}`;
     original.href = item.href;
     const single = items.length <= 1;
@@ -131,14 +131,17 @@ if (dialog && typeof dialog.showModal === 'function' && links.length) {
 
   // Touch swipe navigation when not zoomed
   stage.addEventListener('touchstart', event => {
-    if (zoomed || event.touches.length !== 1) return;
-    touchStartX = event.touches[0].clientX;
-    touchStartY = event.touches[0].clientY;
+    swipeStart = !zoomed && event.touches.length === 1 ? event.touches[0] : undefined;
   }, { passive: true });
+  stage.addEventListener('touchcancel', () => { swipeStart = undefined; }, { passive: true });
   stage.addEventListener('touchend', event => {
-    if (zoomed || event.changedTouches.length !== 1) return;
-    const dx = event.changedTouches[0].clientX - touchStartX;
-    const dy = event.changedTouches[0].clientY - touchStartY;
+    const start = swipeStart;
+    swipeStart = undefined;
+    if (zoomed || !start || event.touches.length || event.changedTouches.length !== 1) return;
+    const end = event.changedTouches[0];
+    if (end.identifier !== start.identifier) return;
+    const dx = end.clientX - start.clientX;
+    const dy = end.clientY - start.clientY;
     if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) move(dx < 0 ? 1 : -1);
   }, { passive: true });
 
@@ -155,7 +158,8 @@ if (dialog && typeof dialog.showModal === 'function' && links.length) {
   dialog.addEventListener('close', () => {
     setZoom(false);
     document.documentElement.classList.remove('modal-open');
-    opener?.focus();
+    // A screenshot button can delegate to a gallery link. Preserve the dialog's native focus return.
+    if (document.activeElement === document.body) opener?.focus({ preventScroll: true });
   });
 }
 
@@ -170,7 +174,14 @@ document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach(button => {
       button.dataset.copied = 'true';
       setTimeout(() => { if (live) live.textContent = ''; delete button.dataset.copied; }, 2000);
     } catch {
-      if (live) live.textContent = '请选中代码后复制';
+      const selection = window.getSelection();
+      if (selection) {
+        const range = document.createRange();
+        range.selectNodeContents(block);
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
+      if (live) live.textContent = selection?.toString() ? '代码已选中，请手动复制' : '请选中代码后复制';
     }
   });
 });

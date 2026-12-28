@@ -57,7 +57,7 @@
 .px-edge-b { left:12px; right:12px; bottom:0; height:18px; transform-origin:50% 100%; transform:rotateX(90deg); background:linear-gradient(0deg,#07080a,#121417); }
 .px-shadow { position:absolute; left:6%; right:6%; top:78%; height:44%; transform:translateZ(-150px); pointer-events:none; background:radial-gradient(closest-side,#000c,transparent); }
 .px-zoom { display:inline-flex; align-items:center; gap:6px; min-height:36px; padding:0 13px; border-radius:999px; border:1px solid #ffffff1c; background:#ffffff08; font-size:13px; color:#d6dce0; transition:background .2s ease,color .2s ease,border-color .2s ease; }
-.px-zoom[hidden] { display:none; }
+.px-zoom[hidden], .px-expand { display:none; }
 .px-zoom:is(:hover,:focus-visible) { color:#fff; background:#ffffff14; border-color:color-mix(in srgb,var(--accent) 45%,#ffffff24); }
 .px-screen { position:relative; margin:1px; aspect-ratio:2640 / 1720; transform-style:preserve-3d; pointer-events:none; }
 /* The window's own screenshot. The incoming one fades in above the outgoing one, which then goes. */
@@ -151,6 +151,11 @@
   .px-zoom { min-height:44px; flex:none; }
   .px-hint { font-size:12px; }
   .px-stage { gap:10px; }
+  /* The panels can be just 9px tall on phones. Make the entire screenshot the target. */
+  .px-layer, .px-socket { display:none; }
+  .px-expand { display:block; position:absolute; inset:0; transform:translateZ(1px); pointer-events:auto; border:0; border-radius:12px; background:transparent; cursor:zoom-in; }
+  .px-expand:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+  .px-lab[data-entering=true] { --swap:0s; }
   .px-scene { perspective:1500px; padding-block:6px 30px; }
   .px-lab { --pose-x:0deg!important; --pose-y:0deg!important; }
   .px-float { animation:none; }
@@ -180,7 +185,6 @@
 .detail-page[data-project="panxu"] .project-intro .summary { max-width:32em; margin:0; text-wrap:pretty; }
 .detail-page[data-project="panxu"] .project-facts { margin-top:16px; }
 .detail-page[data-project="panxu"] .project-intro .button-row { width:min(350px,100%); min-width:0; margin-bottom:0; }
-.detail-page[data-project="panxu"] nav.project-contents .chapter-compact { display:none; }
 .detail-page[data-project="panxu"] .engineering-topic { scroll-margin-top:148px; }
 .detail-page[data-project="panxu"] .usage code { font-size:14px; }
 @media(min-width:851px) {
@@ -203,9 +207,5 @@
   .detail-page[data-project="panxu"] .project-intro h1 { margin:0 12px 14px 0; }
   .detail-page[data-project="panxu"] .project-full-name { font-size:clamp(14px,4vw,17px); margin:0 0 14px; }
   .detail-page[data-project="panxu"] .project-intro .summary { font-size:16px; line-height:1.8; }
-  .detail-page[data-project="panxu"] nav.project-contents { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:0; padding:4px; }
-  .detail-page[data-project="panxu"] nav.project-contents a { display:flex; align-items:center; justify-content:center; gap:0; min-height:44px; padding:0; }
-  .detail-page[data-project="panxu"] nav.project-contents .chapter-label { display:none; }
-  .detail-page[data-project="panxu"] nav.project-contents .chapter-compact { display:inline; }
   .detail-page[data-project="panxu"] .engineering-topic { scroll-margin-top:132px; }
 }

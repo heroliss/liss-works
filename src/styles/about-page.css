@@ -56,6 +56,6 @@
   .about-lead { font-size:19px; }
   .about-areas__grid,.about-ways__list { grid-template-columns:1fr; }
   .about-area__count { font-size:48px; }
-  .about-contact h2 { font-size:28px; }
+  .about-contact h2 { font-size:clamp(21px,6.9vw,28px); text-wrap:balance; }
 }
 @media(prefers-reduced-motion:reduce) { .about-area,.about-area__go svg,.about-contact__talk > svg:last-child { transition:none; } }

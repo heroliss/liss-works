@@ -66,6 +66,7 @@
     "site/src/lib/evolution.ts",
     "site/src/lib/floyd.ts",
     "site/src/lib/github-release.ts",
+    "site/src/lib/project-search.ts",
     "site/src/lib/safe-json.ts",
     "site/src/lib/site-path.ts",
     "site/src/pages/404.astro",
@@ -186,14 +187,14 @@
     {
       "path": "site/public/fonts/noto-sans-sc-subset.woff2",
       "url": "/fonts/noto-sans-sc-subset.woff2",
-      "bytes": 409040,
-      "sha256": "9b48cd729480e0f65539e2fc4fd8c909a30c89fb67512db40a5b1eead3b64ba7",
+      "bytes": 408612,
+      "sha256": "1b989faf92e06519ffc776e66a47caac25acc4c28c42ad7e2bc5b58d0372c0f8",
       "family": "Noto Sans SC",
       "source": "C:\\Windows\\Fonts\\NotoSansSC-VF.ttf",
       "source_sha256": "763146584cf0710223441356b4395e279021b0806c196614377a7a0174ae074a",
       "source_bytes": 17773244,
-      "requested_codepoints": 1450,
-      "included_codepoints": 1452,
+      "requested_codepoints": 1448,
+      "included_codepoints": 1450,
       "missing_cjk": [],
       "roundtrip_decode_verified": true
     }
