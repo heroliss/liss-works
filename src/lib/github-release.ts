@@ -17,6 +17,7 @@ export interface ResolvedRelease extends DownloadAsset {
   version: string;
   releaseUrl: string;
   installer?: DownloadAsset;
+  cloud?: boolean;
 }
 
 type ReleaseStorage = Pick<Storage, 'getItem' | 'setItem'>;
@@ -29,6 +30,8 @@ export interface ReleaseResolverEnvironment {
   now?: () => number;
   timeoutMs?: number;
   cacheMaxAgeMs?: number;
+  /** Same-origin static feed, produced by the site's latest release refresh. */
+  panxuFeed?: string;
 }
 
 interface ValidConfig extends ReleaseConfig {
@@ -127,6 +130,15 @@ export function parseLatestRelease(payload: unknown, config: ReleaseConfig): Res
   };
 }
 
+/** Only the official PanXu pair has a mirror. Other projects retain their own release URLs. */
+export function packageUrl(release: ResolvedRelease, installer = false): string {
+  const url = (installer ? release.installer : release)?.url ?? '';
+  if (!release.cloud || !/^v\d{1,6}\.\d{1,6}\.\d{1,6}$/.test(release.version)) return url;
+  const name = `PanXu-${release.version.slice(1)}-${installer ? 'setup-x64.exe' : 'win-x64.zip'}`;
+  return url === `https://github.com/heroliss/panxu/releases/download/${release.version}/${name}`
+    ? `https://panxu-dl.lumaliss.com/${name}` : url;
+}
+
 function browserStorage(): ReleaseStorage | null {
   try {
     return typeof globalThis.localStorage === 'undefined' ? null : globalThis.localStorage;
@@ -199,7 +211,8 @@ export function createReleaseResolver(environment: ReleaseResolverEnvironment = 
     const key = `${CACHE_PREFIX}${JSON.stringify([valid.repository.toLowerCase(), valid.assetPattern, ...(valid.installerPattern ? [valid.installerPattern] : [])])}`;
     const storage = environment.storage === undefined ? browserStorage() : environment.storage;
     const cached = readCache(storage, key, valid, now(), maxAge);
-    if (cached) return Promise.resolve(cached);
+    // A browser cache from before a deployment must not downgrade a fresh two-package snapshot.
+    if (cached && !(valid.repository === 'heroliss/panxu' && environment.panxuFeed)) return Promise.resolve(cached);
     const existing = pending.get(key);
     if (existing) return withSignal(existing, options.signal);
 
@@ -209,6 +222,26 @@ export function createReleaseResolver(environment: ReleaseResolverEnvironment = 
       try {
         const fetchRelease = environment.fetch ?? globalThis.fetch;
         const responseTask = (async () => {
+          // Resolve PanXu from the public site first. Missing, invalid or stale
+          // metadata falls through to the same canonical resolver as before.
+          if (valid.repository === 'heroliss/panxu' && environment.panxuFeed) {
+            try {
+              const result = await fetchRelease(environment.panxuFeed, { credentials: 'omit', referrerPolicy: 'no-referrer',
+                mode: 'same-origin', redirect: 'error', signal: controller.signal });
+              const feed: unknown = result.ok ? await result.json() : null;
+              if (record(feed) && feed.schema === 1 && feed.repository === valid.repository
+                  && typeof feed.generated_at === 'number' && Number.isSafeInteger(feed.generated_at)) {
+                const age = now() - feed.generated_at * 1000;
+                const parsed = age >= -300_000 && age <= 48 * 3600_000 ? parseLatestRelease(feed, valid) : null;
+                if (parsed && (!valid.setup || parsed.installer)) {
+                  // Only the same-origin build can attest to this release's mirror.
+                  if (typeof feed.signature === 'string' && /^[0-9a-f]{128}$/.test(feed.signature)) parsed.cloud = true;
+                  return parsed;
+                }
+              }
+            } catch { /* a cached page can outlive its feed */ }
+            if (controller.signal.aborted) return null;
+          }
           const response = await fetchRelease(`https://api.github.com/repos/${valid.repository}/releases/latest`, {
             headers: { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2026-03-10' },
             credentials: 'omit',
@@ -238,4 +271,6 @@ export function createReleaseResolver(environment: ReleaseResolverEnvironment = 
 }
 
 /** Shared by every download control on the page. */
-export const resolveLatestRelease = createReleaseResolver();
+export const resolveLatestRelease = createReleaseResolver({
+  panxuFeed: (import.meta.env?.BASE_URL ?? '/') + 'updates/panxu/stable.json',
+});

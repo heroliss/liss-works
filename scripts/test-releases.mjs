@@ -1,9 +1,11 @@
+import { generateKeyPairSync, sign } from 'node:crypto';
+import { panxuFeed, confirmMirror, mirrorSignature } from './panxu-feed.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import test from 'node:test';
 import { projects } from '../src/data/projects.ts';
-import { createReleaseResolver, formatReleaseSize, latestReleaseUrl, parseLatestRelease } from '../src/lib/github-release.ts';
+import { createReleaseResolver, formatReleaseSize, latestReleaseUrl, packageUrl, parseLatestRelease } from '../src/lib/github-release.ts';
 
 function projectDownload(repository) {
   const config = projects.find((project) => project.download?.repository === repository)?.download;
@@ -335,3 +337,74 @@ if (fixtureFlag !== -1) {
     });
   }
 }
+
+
+function panxuLatest() {
+  return payload(['setup-x64.exe', 'win-x64.zip'].map(suffix =>
+    asset(panxu, 'PanXu-3.0.5-' + suffix, 16384, 'v3.0.5', { digest: 'sha256:' + 'a'.repeat(64), uploader: 'omit' })),
+    { tag_name: 'v3.0.5', published_at: '2026-11-01T12:00:00Z', body: '修复 👋\n- 新内容', author: 'omit' });
+}
+
+test('the PanXu snapshot is small and refuses incomplete or non-official pairs', () => {
+  const now = Date.parse('2026-11-01T13:00:00Z');
+  const feed = panxuFeed(panxuLatest(), now);
+  assert.equal(feed.assets.length, 2);
+  assert.ok(!JSON.stringify(feed).includes('omit'));
+  assert.equal(feed.generated_at, Math.floor(now / 1000));
+  for (const edit of [p => {p.draft = true;}, p => {p.prerelease = true;}, p => {p.tag_name = 'v3.0.5-test';},
+    p => {p.assets.pop();}, p => p.assets.push(p.assets[0]), p => {p.assets[0].digest = '';},
+    p => {p.assets[0].size = 0;}, p => {p.assets[1].browser_download_url = 'https://other.invalid/file.zip';}]) {
+    const p = panxuLatest();
+    edit(p);
+    assert.equal(panxuFeed(p, now), null);
+  }
+});
+
+test('R2 activation requires an Ed25519 signature over the GitHub pair and both matching HEAD sizes', async () => {
+  const { privateKey, publicKey } = generateKeyPairSync('ed25519');
+  const feed = panxuFeed(panxuLatest(), Date.parse('2026-11-01T13:00:00Z'));
+  const { generated_at, ...fields } = feed;
+  const keys = [...new Set([...Object.keys(fields), ...Object.keys(fields.assets[0])])].sort();
+  const signature = sign(null, Buffer.from('PanXu stable v1\n' + JSON.stringify(fields, keys)), privateKey).toString('hex');
+  assert.ok(confirmMirror(feed, signature, publicKey));
+  assert.equal(confirmMirror({ ...feed, body: 'changed' }, signature, publicKey), false);
+  assert.equal(confirmMirror(feed, signature), false);
+  let calls = 0, wrongLength = false;
+  const request = async (url, options) => {
+    calls++;
+    assert.equal(options.credentials, 'omit');
+    assert.equal(options.redirect, 'error');
+    assert.match(url, /^https:\/\/panxu-dl\.lumaliss\.com\//);
+    if (!options.method) return Response.json({signature});
+    assert.equal(options.method, 'HEAD');
+    return new Response(null, {headers: {'content-length': wrongLength ? '12' : '16384'}});
+  };
+  assert.equal(await mirrorSignature(feed, request, publicKey), signature);
+  assert.equal(calls, 3);
+  wrongLength = true;
+  assert.equal(await mirrorSignature(feed, request, publicKey), '');
+  assert.equal(await mirrorSignature(feed, async () => { throw Error(); }, publicKey), '');
+});
+
+test('a first-party deployment resolves both PanXu buttons without GitHub REST and goes back to GitHub when stale', async () => {
+  const now = Date.parse('2026-11-01T14:00:00Z');
+  const feed = { ...panxuFeed(panxuLatest(), now), signature: '1'.repeat(128) };
+  const calls = [];
+  const path = '/liss-works/updates/panxu/stable.json';
+  const resolver = createReleaseResolver({ panxuFeed: path, storage: null, now: () => now,
+    fetch: async (url, options) => {
+      calls.push(url);
+      if (url !== path) return response(panxuLatest());
+      assert.equal(options.mode, 'same-origin');
+      return response(feed);
+    } });
+  const signed = await resolver(panxu);
+  assert.deepEqual(calls, [path]);
+  assert.equal(packageUrl(signed, true), 'https://panxu-dl.lumaliss.com/PanXu-3.0.5-setup-x64.exe');
+  assert.equal(packageUrl(signed), 'https://panxu-dl.lumaliss.com/PanXu-3.0.5-win-x64.zip');
+  delete feed.signature;
+  assert.equal(packageUrl(await resolver(panxu)), signed.url);
+  feed.generated_at -= 49 * 3600;
+  assert.equal(packageUrl(await resolver(panxu), true), signed.installer.url);
+  assert.equal(calls.at(-1), 'https://api.github.com/repos/heroliss/panxu/releases/latest');
+});

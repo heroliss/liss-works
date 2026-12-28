@@ -17,6 +17,8 @@ Liss 的游戏、开发工具与交互实验作品集，使用 Astro、TypeScrip
 
 截图和文案以实际项目为准，不为尚未公开的项目添加源码、下载或体验地址。Windows 下载自动解析 GitHub 最新正式 Release。盘序的安装版与免安装版来自同一份发布记录，按钮显示各自的包大小。接口不可用时保留构建快照，无快照时提供发布页入口。
 
+盘序发布后可运行现有的 Pages 部署流程，或用 `node --experimental-strip-types scripts/refresh-releases.mjs --panxu-only` 仅刷新盘序。构建时用盘序的 Ed25519 公钥、GitHub 的正式版信息和两个包的长度核对 `panxu-dl.lumaliss.com`。只有一致时才提供镜像链接和签名备份，保留 GitHub 备用入口。站点在 `updates/panxu/stable.json` 提供静态清单，页面优先读取 48 小时内的构建结果。镜像不可用或未跟上正式版时仍保留 GitHub 原地址。清单只摘取公开信息，生成文件和签名私钥都不入库。
+
 ## 本地开发
 
 ```powershell
