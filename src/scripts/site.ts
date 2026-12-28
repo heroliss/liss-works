@@ -80,8 +80,12 @@ if (dialog && typeof dialog.showModal === 'function' && links.length) {
     if (items.length <= 1) return;
     const nextIdx = Math.max(0, Math.min(items.length - 1, index + delta));
     if (nextIdx === index) return;
+    // Disabling the focused control sends focus to the page body in Chromium.
+    const focused = document.activeElement;
     index = nextIdx;
     render();
+    if (focused === prev && prev.disabled) next.focus({ preventScroll: true });
+    else if (focused === next && next.disabled) prev.focus({ preventScroll: true });
   }
 
   prev.addEventListener('click', () => move(-1));
