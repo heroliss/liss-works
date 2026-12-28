@@ -1,4 +1,16 @@
 import type { GalleryImage, Project } from './types';
+import panxuStory from './stories/panxu';
+
+// A new question must not shift the screenshot beside every following question.
+const panxuShots: Record<string, string> = {
+  'panxu-score': '03-score-basis',
+  'panxu-duplicates': '14-local-preview',
+  'panxu-resume': '11-reference-coverage',
+  'panxu-safety': '04-cleanup-confirm',
+  'panxu-history': '10-operation-history',
+  'panxu-model': '12-model-options',
+  'panxu-ai': '13-review-sample',
+};
 
 // Place each image beside its topic or in the gallery, without repeating it.
 const topicMedia: Record<string, (string | null)[]> = {
@@ -6,7 +18,7 @@ const topicMedia: Record<string, (string | null)[]> = {
   nomadworkshop: ['05-resident-and-world-1080'],
   outpost: ['23-modern-battle-settings'],
   dubforge: ['v7-dubbing-workbench', 'v6-08-assemble', 'v7-09-delivery', null],
-  panxu: ['03-score-basis', '11-reference-coverage', '04-cleanup-confirm', '10-operation-history', '12-model-options', '13-review-sample'],
+  panxu: panxuStory.sections.map(({ id }) => panxuShots[id] ?? null),
   ssframework: [null, null, null, '15-hierarchy-binding-compact', '05-module-tools-center'],
   eazybuildpipeline: ['04-reverse-dependencies-three-assets'],
   'intelligence-index-cost-linear': ['v3-05-shortlist-frontend-floor', 'v3-06-org-divergence-board', 'v3-07-multimodal-isolated-tracks', null],

@@ -13,6 +13,8 @@ const resolver = registerHooks({ resolve(specifier, context, nextResolve) {
 } });
 const { PANXU_SHOT, PANXU_SWEEP_MS, panxuLayers, panxuPoints, panxuSteps } = await import('../src/data/panxu-showcase.ts');
 const { getProject } = await import('../src/data/projects.ts');
+const { getStoryMedia } = await import('../src/data/story-media.ts');
+const { default: story } = await import('../src/data/stories/panxu.ts');
 resolver.deregister();
 
 const site = path.resolve(import.meta.dirname, '..');
@@ -30,6 +32,24 @@ check('every step shows a published screenshot of 盘序 at the export size', ()
     assert.deepEqual([image.width, image.height], [PANXU_SHOT.width, PANXU_SHOT.height], step.shot);
     for (const name of [`${step.shot}.webp`, `${step.shot}-1600.webp`]) assert.ok(fs.existsSync(path.join(site, 'public/media/panxu', name)), name);
   }
+});
+
+check('each PanXu topic shows the matching screen, including the new resume instructions', () => {
+  const shots = getStoryMedia(getProject('panxu'));
+  assert.equal(shots.length, story.sections.length);
+  const contents = Object.fromEntries(story.sections.map(({ id }, i) => [id, shots[i].image?.src.split('/').pop()]));
+  assert.deepEqual(contents, {
+    'panxu-score': '03-score-basis.webp',
+    'panxu-duplicates': '14-local-preview.webp',
+    'panxu-resume': '11-reference-coverage.webp',
+    'panxu-safety': '04-cleanup-confirm.webp',
+    'panxu-history': '10-operation-history.webp',
+    'panxu-model': '12-model-options.webp',
+    'panxu-ai': '13-review-sample.webp',
+  });
+  assert.match(JSON.stringify(story.sections), /记住查重进度/);
+  assert.match(JSON.stringify(story.sections), /列表预览」选「自动显示图片/);
+  assert.doesNotMatch(JSON.stringify(story.sections), /关闭「图片缩略图」/);
 });
 
 check('panels are cut from inside the screenshot and do not cover each other within a step', () => {
