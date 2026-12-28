@@ -3,7 +3,7 @@
    introduction and entry link in the second column. */
 .home-next #selected { --chapter-tone:#c8ec60; --chapter-label:'01 · Unity 框架'; }
 .home-next #workflow { --chapter-tone:#30aff8; --chapter-label:'02 · AI 视频译制'; }
-.home-next #panxu { --chapter-tone:#778ffa; --chapter-label:'03 · AI 磁盘清理'; }
+.home-next #panxu { --chapter-tone:#778ffa; --chapter-label:'03 · 磁盘清理与查重'; }
 .home-next #atoll { --chapter-tone:#6ee8e3; --chapter-label:'04 · 实时渲染'; }
 .home-next #atlas { --chapter-tone:#8cc36d; --chapter-label:'05 · 买房与租房地图'; }
 .home-next #games { --chapter-tone:#fd8358; --chapter-label:'06 · 游戏'; }

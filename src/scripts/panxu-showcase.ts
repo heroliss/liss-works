@@ -9,7 +9,7 @@ export function setupPanxuShowcase(options: Options): () => void {
     prefix: 'px',
     order: ['scan', 'sort', 'explain', 'clean'],
     autoStartStep: 'scan',
-    fallbackStep: 'sort',
+    fallbackStep: 'scan',
     swapMs: 900,
     riseMs: 900,
     pointMs: 1700,

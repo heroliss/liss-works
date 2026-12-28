@@ -36,9 +36,9 @@ const signatures: Record<string, ProjectSignature> = {
     highlights: ['类型化业务分层', '资源生命周期', 'Hierarchy 节点绑定'],
   },
   panxu: {
-    direction: 'Windows 工具 / AI 辅助磁盘清理',
-    principle: '63 项规则与 AI 各司其职，把能不能删讲得明明白白。',
-    highlights: ['63 项规则 + 结构识别', '0–10 分清理依据', '绿色免安装 · 可撤销'],
+    direction: 'Windows 磁盘清理与查重',
+    principle: '看懂文件的用途和去向，再决定清理哪些。',
+    highlights: ['多盘体检与空间分析', '内容查重与工程引用', '本机检查 · AI 可选'],
   },
   dubforge: {
     direction: '本地视频译制 / 多平台发布工作台',

@@ -1,5 +1,5 @@
 /* Shared grammar connects the index, preview, detail and related works. */
-@view-transition { navigation:auto; }
+/* Base.astro opts in before the browser has to fetch this stylesheet. */
 ::view-transition-old(root),::view-transition-new(root) { animation-duration:240ms; }
 ::view-transition-group(project-cover) { animation-duration:440ms; animation-timing-function:cubic-bezier(.2,.8,.2,1); }
 .detail-world-tools { display:flex; justify-content:space-between; align-items:center; gap:16px 20px; flex-wrap:wrap; margin-top:28px; }

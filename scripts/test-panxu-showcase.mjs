@@ -55,8 +55,8 @@ check('every explanation point has the panels it describes, and every panel is e
 check('the panels of 一键体检 rise as the scan line passes their middle, top to bottom', () => {
   const scanLayers = panxuLayers.filter(layer => layer.step === 'scan');
   assert.equal(scanLayers.length, 6);
-  const coverage = scanLayers.filter(layer => layer.group === 'scan-coverage');
-  assert.equal(coverage.length, 3);
+  const impact = scanLayers.filter(layer => layer.group === 'scan-impact');
+  assert.equal(impact.length, 3);
   scanLayers.forEach((layer, index) => {
     const middle = (layer.rect[1] + layer.rect[3]) / 2;
     assert.equal(layer.delay, Math.round(middle / PANXU_SHOT.height * PANXU_SWEEP_MS), layer.id);
@@ -64,12 +64,36 @@ check('the panels of 一键体检 rise as the scan line passes their middle, top
   });
 });
 
-check('the figures add up to the one real check-up they come from', () => {
-  const figure = id => panxuSteps.find(step => step.id === id);
-  assert.match(figure('scan').figureNote, /136\.1 GB/); // 10.5 + 98.6 + 27.0
-  assert.equal(figure('scan').figure, '87 项'); // 31 + 51 + 5
-  assert.match(figure('sort').figureNote, /125\.6 GB/); // 98.6 + 27.0
-  assert.match(figure('clean').figureNote, /14\.5 → 24\.3 GB/); // 14.54 + 9.73 -> 24.27 GB
+check('the four views follow one sandbox run and separate bin space from released space', () => {
+  const [scan, duplicates, basis, clean] = panxuSteps;
+  assert.deepEqual(panxuSteps.map(step => step.shot), ['01-checkup-plan', '07-duplicate-files', '03-score-basis', '05-cleanup-result']);
+  assert.equal(scan.figure, '95 项');
+  assert.match(scan.figureNote, /演练中已选 24 项，约 5\.2 GB/);
+  assert.equal(duplicates.figure, '7 组');
+  assert.match(duplicates.figureNote, /16 个候选文件/);
+  assert.match(panxuPoints.find(point => point.group === 'sort-references').label, /2 \/ 3/);
+  assert.equal(basis.figure, '205 MB');
+  assert.equal(clean.figure, '4.5 GB');
+  assert.match(panxuPoints.find(point => point.group === 'clean-bin').label, /760 MB/);
+  assert.match(panxuPoints.find(point => point.group === 'clean-left').label, /71 项/);
+  assert.doesNotMatch(JSON.stringify([getProject('panxu'), panxuSteps, panxuPoints]), /63 项规则|136\.1 GB|Windows 更新下载缓存/);
+});
+
+check('all gallery images have real, full-size lossless exports and all advertised widths', () => {
+  const gallery = getProject('panxu').gallery;
+  const provenance = JSON.parse(fs.readFileSync(path.join(site, 'media-provenance.json'), 'utf8'));
+  const captures = provenance.images.filter(image => image.repo === 'panxu');
+  assert.equal(gallery.length, captures.length);
+  for (const image of gallery) {
+    const capture = captures.find(item => item.full.path === 'site/public' + image.src);
+    assert.ok(capture?.full.lossless && !capture.upscaled && !capture.crop, image.src);
+    assert.deepEqual([capture.source_width, capture.source_height], [image.width, image.height]);
+    for (const candidate of image.srcset.split(', ')) {
+      const [src, width] = candidate.split(' ');
+      assert.ok(fs.existsSync(path.join(site, 'public', src)), src);
+      assert.ok(parseInt(width, 10) <= image.width);
+    }
+  }
 });
 
 check('the stylesheet keeps 3D parents free of flattening properties and Z<=0 pointer traps', () => {

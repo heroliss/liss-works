@@ -350,84 +350,64 @@
    "has1600": true
   },
   "/media/panxu/01-checkup-plan.webp": {
-   "width": 1650,
+   "width": 2640,
    "has1600": true,
    "display": "/media/panxu/01-checkup-plan-display.webp",
-   "bytes": 99570,
-   "originalBytes": 327278,
-   "sha256": "7549b4ab3cfb1cbac37d9eda38ac33b2dfe5d46b95be669bd6224958a80d2b51"
+   "bytes": 240508,
+   "originalBytes": 366714,
+   "sha256": "b53dc7ec563ab47fb8d97cd10fa6af154077ea92cb6ab4086ca2f4533b4b2f13"
   },
   "/media/panxu/02-plan-scores.webp": {
-   "width": 1650,
+   "width": 2640,
    "has1600": true,
    "display": "/media/panxu/02-plan-scores-display.webp",
-   "bytes": 107490,
-   "originalBytes": 355918,
-   "sha256": "66be92edf34d1c356a366e40aaf1c6e01472ba995d90eb9fea5e5def1784661c"
+   "bytes": 226868,
+   "originalBytes": 334502,
+   "sha256": "49aebaff3ac89174065d9376d19de0359b8e4bf3de56c8c2fa50c86d3cd47448"
   },
   "/media/panxu/03-score-basis.webp": {
-   "width": 1650,
-   "has1600": true,
-   "display": "/media/panxu/03-score-basis-display.webp",
-   "bytes": 99526,
-   "originalBytes": 329852,
-   "sha256": "c25d8a8812793b2b8184300e927cd10b0100963c0af94389a05451196cbd4aff"
+   "width": 2640,
+   "has1600": true
   },
   "/media/panxu/04-cleanup-confirm.webp": {
-   "width": 1650,
-   "has1600": true,
-   "display": "/media/panxu/04-cleanup-confirm-display.webp",
-   "bytes": 78874,
-   "originalBytes": 263756,
-   "sha256": "8f84fd0218c8dffa6b046e8ae4fee9f4bc9664fb89a6c33ed52a1cdf439347b9"
+   "width": 2640,
+   "has1600": true
   },
   "/media/panxu/05-cleanup-result.webp": {
-   "width": 1650,
-   "has1600": true,
-   "display": "/media/panxu/05-cleanup-result-display.webp",
-   "bytes": 77952,
-   "originalBytes": 260916,
-   "sha256": "f61a3b14331efaf2f6414c99e5ff53822936c2c19ca00dcd5f9f08a805d3b719"
+   "width": 2640,
+   "has1600": true
   },
   "/media/panxu/06-space-treemap.webp": {
-   "width": 1650,
-   "has1600": true,
-   "display": "/media/panxu/06-space-treemap-display.webp",
-   "bytes": 94488,
-   "originalBytes": 286962,
-   "sha256": "ae9e9fc3778a7b834a36a94467d47b569e3c9f53212ada644fe4861d3d0389d5"
+   "width": 2640,
+   "has1600": true
   },
   "/media/panxu/07-duplicate-files.webp": {
-   "width": 1650,
-   "has1600": true,
-   "display": "/media/panxu/07-duplicate-files-display.webp",
-   "bytes": 110172,
-   "originalBytes": 374538,
-   "sha256": "29a9eaa7a45f0e1c11471b622b768d8b2332f85fb52fd9f7f5b23bc16004bcb0"
+   "width": 2640,
+   "has1600": true
   },
   "/media/panxu/08-startup-items.webp": {
-   "width": 1650,
-   "has1600": true,
-   "display": "/media/panxu/08-startup-items-display.webp",
-   "bytes": 101912,
-   "originalBytes": 340558,
-   "sha256": "1551aef870107cad183a8afdb3da45610d9097939fbb9beef053adf576e49a1e"
+   "width": 2640,
+   "has1600": true
   },
   "/media/panxu/09-junk-rules.webp": {
-   "width": 1650,
-   "has1600": true,
-   "display": "/media/panxu/09-junk-rules-display.webp",
-   "bytes": 92282,
-   "originalBytes": 305794,
-   "sha256": "32a31a4174a4b323b017580c3cc564d3f9daed690ca4826b021c33329105f809"
+   "width": 2640,
+   "has1600": true
   },
   "/media/panxu/10-operation-history.webp": {
-   "width": 1650,
-   "has1600": true,
-   "display": "/media/panxu/10-operation-history-display.webp",
-   "bytes": 78626,
-   "originalBytes": 267912,
-   "sha256": "586f9f4f6c60a5ccd8b2e2e1ee05963fcce2e5e6035832a699c0e651bea20ab4"
+   "width": 2640,
+   "has1600": true
+  },
+  "/media/panxu/11-reference-coverage.webp": {
+   "width": 2640,
+   "has1600": true
+  },
+  "/media/panxu/12-model-options.webp": {
+   "width": 2640,
+   "has1600": true
+  },
+  "/media/panxu/13-review-sample.webp": {
+   "width": 2640,
+   "has1600": true
   },
   "/media/qt-labs/01-os-fragmented.webp": {
    "width": 1402,

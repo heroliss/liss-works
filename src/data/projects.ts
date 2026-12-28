@@ -1,5 +1,6 @@
 import type { Project, ProjectGroup } from './types';
 import { projectImage as image } from './project-image.ts';
+import { PANXU_SHOT } from './panxu-showcase.ts';
 import { restoredProjects } from './restored-projects.ts';
 import { webProjects } from './web-projects.ts';
 import { frameworkArchitecture } from './framework-showcase.ts';
@@ -73,17 +74,24 @@ const dubforge = [
   image('dubforge', 'v7-cover-douyin-portrait.png', 960, 1280, '抖音 3:4 个人主页竖版 AI 封面实样：大字标题严格锁定在中心 9:16 安全带内，全屏划动左右绝不裁字。', '抖音 3:4 竖版封面'),
 ];
 
+const panxuImage = (file: string, kind: string, title: string, caption: string) => ({
+  ...image('panxu', file, PANXU_SHOT.width, PANXU_SHOT.height, caption, kind),
+  alt: `盘序演练 · ${title}`,
+});
 const panxu = [
-  image('panxu', '01-checkup-plan.png', 1650, 1075, '一键体检后的总览方案：先给放心清理、建议你看看、仅供了解三组结论，并将结果同步到各工具页。', '演练环境'),
-  image('panxu', '02-plan-scores.png', 1650, 1075, '展开清理方案：支持按建议清理度一键勾选、多种排序与实时关键词搜索，逐项写明用途与原因。', '清理方案'),
-  image('panxu', '03-score-basis.png', 1650, 1075, '展开任意一项查看依据：处理方式、命中的规则、为什么自动勾选，以及可一键打开的具体位置。', '评分依据'),
-  image('panxu', '04-cleanup-confirm.png', 1650, 1075, '执行前分开列出永久删除的可重建缓存和移入回收站的项目及各自大小。', '执行确认'),
-  image('panxu', '05-cleanup-result.png', 1650, 1075, '清理完成后分开显示真正释放的空间和仍在回收站里的空间，剩余待看项继续保留。', '清理结果'),
-  image('panxu', '06-space-treemap.png', 1650, 1075, '空间分析用文件夹树和占用图查看整块磁盘，已知位置自动标注用途与清理路径。', '空间分析'),
-  image('panxu', '07-duplicate-files.png', 1650, 1075, '重复文件逐字节比对；可按最早、最新或路径最短自动保留一份，也可请 AI 判断哪份值得留。', '重复文件'),
-  image('panxu', '08-startup-items.png', 1650, 1075, '开机启动项和任务管理器共用同一套开关，并结合程序信息与 AI 说明标注能否安全关闭。', '开机与服务'),
-  image('panxu', '09-junk-rules.png', 1650, 1075, '垃圾清理按 63 项内置规则与 Chromium 结构识别分组，只清理公认可以重建的缓存和临时文件。', '垃圾清理'),
-  image('panxu', '10-operation-history.png', 1650, 1075, '操作记录汇总释放空间、回收站空间与可撤销修改，支持按分类筛选、搜索和一键撤销。', '操作记录'),
+  panxuImage('01-checkup-plan.png', '体检结果', '体检清单与磁盘余量', '体检结果把预计直接释放的 4.5 GB 和将移入回收站的 760 MB 分开列出。演练中共发现 95 项，已选 24 项。'),
+  panxuImage('02-plan-scores.png', '清理方案', '按建议清理度筛选', '按分数调整勾选，先核对达到门槛的项目。个人文件仍需手动选择。'),
+  panxuImage('03-score-basis.png', '评分依据', '用户临时文件的勾选依据', '展开 205 MB 的用户临时文件，可以看到保留期限、建议清理度和文件位置。'),
+  panxuImage('04-cleanup-confirm.png', '执行确认', '永久删除与回收站清单', '确认前可逐项核对清单。这次演练有 23 项会永久删除，另有 1 项会移入回收站。'),
+  panxuImage('05-cleanup-result.png', '清理结果', '实际释放与回收站占用', '处理完 24 项，演练环境实际释放 4.5 GB。回收站里的 760 MB 仍占空间。'),
+  panxuImage('06-space-treemap.png', '空间分析', '磁盘占用图和文件夹树', '空间分析用方块面积表示占用大小。沿文件夹树逐层展开，可以查到具体位置。'),
+  panxuImage('07-duplicate-files.png', '重复文件', '内容比对与工程引用进度', '16 个同大小候选文件已比对完，确认 7 组内容相同的文件。工程引用另有 1 处缺口。'),
+  panxuImage('08-startup-items.png', '开机与服务', '开机启动项和程序路径', '开机启动列表标出开关状态、发布者和程序路径，方便判断哪些应用需要随系统启动。'),
+  panxuImage('09-junk-rules.png', '垃圾清理', '缓存与临时文件的清理规则', '垃圾清理把需要单独选择、暂不可处理的项目分别列出。展开一项可核对规则和大小。'),
+  panxuImage('10-operation-history.png', '操作记录', '清理与复核记录', '操作记录把永久清理、移入回收站和 AI 复核分开记下，可按时间、类型或文件名查找。'),
+  panxuImage('11-reference-coverage.png', '工程引用', '工程检查跳过的位置', '三个工程位置中有两个查完。另一个跳过了工具或应用管理的位置，盘序建议保留相关副本。'),
+  panxuImage('12-model-options.png', '连接模型', '三种 AI 连接方式', '在「AI 与隐私」中选择 API 服务、本机模型或 ChatGPT 订阅，也可以手动咨询。'),
+  panxuImage('13-review-sample.png', '复核示例', '三组虚构文件的复核结果', '演练模型逐份评估三组虚构文件，给出保留、删除或先确认用途的建议。'),
 ];
 
 const chart = [
@@ -274,22 +282,26 @@ export const projects: Project[] = [
   },
   {
     slug: 'panxu', repo: 'panxu', name: '盘序 · Windows 磁盘清理助手', category: 'Windows 磁盘清理助手', group: 'tools',
-    summary: 'AI 辅助发现清理线索，讲清文件用途与处理影响，绿色免安装、可回退。',
-    intro: '面向 Windows 10 / 11 的绿色免安装磁盘清理工具。63 项内置规则与 Chromium 结构识别先清理常见缓存，AI 再结合本机线索分析陌生目录、旧文件与软件残留。每一项都写明是什么、为什么建议清理、处理后会怎样，遇到疑问还可以继续「问 AI」。一键体检覆盖所选磁盘并同步到各工具页；个人文件只移入回收站，AI 建议绝不绕过保护边界。',
-    status: 'Windows 绿色版', tags: ['Python', 'AI', 'pywebview', 'WebView2', 'Windows'],
+    summary: '找出占空间的缓存和重复文件，清理前逐项核对用途和去向。无需登录就能体检和清理，也可以请 AI 复核。',
+    intro: '盘序把磁盘占用、重复文件和清理建议放进同一份体检结果。展开一项就能看用途、位置和处理影响。执行前会分别列出永久删除、移入回收站和系统设置变更，个人文件由你手动选择。',
+    status: 'Windows 10 / 11 · x64', tags: ['Windows', '磁盘清理', '重复文件', 'AI', 'Python', 'WebView2'],
     features: [
-      { title: '63 项规则 + AI 补充线索', body: '内置规则与 Electron / WebView2 结构化缓存识别覆盖常见垃圾；陌生目录、旧文件与疑似残留再结合本机事实交由 AI 复核。' },
-      { title: '把能不能删讲明白', body: '先给三组总览结论，展开即可查看用途、0–10 分建议清理度与勾选依据；支持全页面实时搜索、快速加入排除与「问 AI」。' },
-      { title: '绿色免安装，边界清晰', body: '解压即用、不写卸载注册表，设置里可按需生成桌面或开始菜单快捷方式并检查新版本；个人文件从不自动勾选，只移到回收站。' },
+      { title: '沿着占用图找大户', body: '从磁盘逐层展开到具体文件夹，查看缓存、旧安装包和开发工具占用。体检结果会同步到各工具页。' },
+      { title: '看副本还在哪里用', body: '查重会比对文件内容，另外标出工程引用和跳过的位置。对用途拿不准的副本，可以先保留。' },
+      { title: '核对每一项的去向', body: '预计直接释放、移入回收站和系统设置变更分别显示。需要额外解释时，可以用本机模型或云端服务复核。' },
     ],
     usage: [
-      { title: '解压即用（绿色免安装）', body: '下载按钮自动获取最新正式版 Windows x64 压缩包，完整解压后双击 PanXu.exe 即可使用，无需安装。需要 Windows 10 / 11（64 位）和 WebView2 运行时；也可在「设置 → 启动与权限」中一键创建桌面或开始菜单快捷方式。' },
-      { title: '先在演练环境里试', body: '用 --sandbox 启动会生成一台模拟的「用了几年的电脑」，所有删除、禁用和卸载都只发生在演练目录里，可以随时还原或重建。', code: 'PanXu.exe --sandbox', language: 'PowerShell' },
-      { title: '从源码运行', body: '需要 Python 3.10 以上；--debug 打开 WebView 开发者工具。', code: 'python -m pip install -r requirements.txt\npython run.py --sandbox', language: 'PowerShell' },
+      { title: '选一个 Windows 版', body: '日常使用可选安装版，会为当前用户添加开始菜单入口。免安装版请完整解压到新文件夹，再双击 PanXu.exe。两种版本均需 Windows 10 或 11 x64、.NET Framework 4.7.2 或更高版本和 WebView2 运行时。' },
+      { title: '用模拟文件试一次', body: '在 PanXu.exe 所在的文件夹里打开 PowerShell，运行下面的命令。确认窗口顶部有「演练环境」提示，再试着体检、勾选和清理。演练使用模拟账号和回答，请勿填写真实密钥。', code: '.\\PanXu.exe --sandbox', language: 'PowerShell' },
+      { title: '回到自己的电脑', body: '正常启动后选好磁盘，点「一键体检」。默认会请求管理员权限，取消提示后仍能做普通检查。按 Ctrl+K 搜索「C 盘满了」等问题。「设置 → 关于与更新」里可以找到离线指南和新版下载。' },
     ],
-    note: '截图来自真实的盘序界面，运行在演练环境（模拟电脑）中；AI 复核使用测试脚本作答，没有连接真实模型，也没有处理真实文件。',
-    source: 'https://github.com/heroliss/panxu', docs: 'https://github.com/heroliss/panxu/tree/main/docs',
-    download: { repository: 'heroliss/panxu', assetPattern: '^PanXu(?:-v?\\d+(?:\\.\\d+)*)?-(?:Windows|win)-x64\\.zip$' },
+    note: '画面取自盘序的一次演练，磁盘、文件和 AI 回复均为模拟数据，演练目录显示为示例路径。空间数字仅反映这次演练。',
+    source: 'https://github.com/heroliss/panxu', docs: 'https://github.com/heroliss/panxu#readme',
+    download: {
+      repository: 'heroliss/panxu',
+      assetPattern: '^PanXu(?:-v?(?<version>\\d+(?:\\.\\d+)*))?-(?:Windows|win)-x64\\.zip$',
+      installerPattern: '^PanXu-v?(?<version>\\d+(?:\\.\\d+)*)-setup-x64\\.exe$',
+    },
     cover: panxu[0], gallery: panxu, related: ['nex', 'dubforge', 'utility-lab'],
   },
   {

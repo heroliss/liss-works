@@ -3,14 +3,20 @@ export interface ReleaseConfig {
   repository: string;
   /** A full, anchored filename pattern for the project's Windows download. */
   assetPattern: string;
+  /** Optional setup executable on the same release as the portable package. */
+  installerPattern?: string;
 }
 
-export interface ResolvedRelease {
+interface DownloadAsset {
   url: string;
-  version: string;
   size: number;
   sizeLabel: string;
+}
+
+export interface ResolvedRelease extends DownloadAsset {
+  version: string;
   releaseUrl: string;
+  installer?: DownloadAsset;
 }
 
 type ReleaseStorage = Pick<Storage, 'getItem' | 'setItem'>;
@@ -27,6 +33,7 @@ export interface ReleaseResolverEnvironment {
 
 interface ValidConfig extends ReleaseConfig {
   pattern: RegExp;
+  setup?: RegExp;
 }
 
 const CACHE_PREFIX = 'liss:github-release:v1:';
@@ -42,9 +49,12 @@ function validConfig(config: ReleaseConfig): ValidConfig | null {
   const parts = config.repository.split('/');
   if (parts.length !== 2 || !/^[a-z\d][a-z\d-]{0,38}$/i.test(parts[0])) return null;
   if (!/^[a-z\d_.-]{1,100}$/i.test(parts[1]) || ['.', '..'].includes(parts[1])) return null;
-  if (config.assetPattern.length > 512 || !config.assetPattern.startsWith('^') || !config.assetPattern.endsWith('$')) return null;
+  const anchored = (value: string) => typeof value === 'string' && value.length <= 512 && value.startsWith('^') && value.endsWith('$');
+  if (!anchored(config.assetPattern) || (config.installerPattern !== undefined && !anchored(config.installerPattern))) return null;
+  const { repository, assetPattern, installerPattern } = config;
   try {
-    return { repository: config.repository, assetPattern: config.assetPattern, pattern: new RegExp(config.assetPattern, 'i') };
+    return { repository, assetPattern, installerPattern, pattern: new RegExp(assetPattern, 'i'),
+      setup: installerPattern ? new RegExp(installerPattern, 'i') : undefined };
   } catch {
     return null;
   }
@@ -91,22 +101,29 @@ export function parseLatestRelease(payload: unknown, config: ReleaseConfig): Res
   const version = payload.tag_name;
   if (typeof version !== 'string' || !version.trim() || version.length > 200 || /[\u0000-\u001f\u007f]/.test(version)) return null;
   if (!Array.isArray(payload.assets)) return null;
-  const matches = payload.assets.filter((asset: unknown): asset is Record<string, unknown> => {
-    if (!record(asset) || typeof asset.name !== 'string' || asset.state !== 'uploaded') return false;
-    if (!/\.(zip|exe)$/i.test(asset.name) || !valid.pattern.test(asset.name)) return false;
-    if (!Number.isSafeInteger(asset.size) || (asset.size as number) <= 0) return false;
-    return safeAssetName(asset.browser_download_url, valid, version) === asset.name;
-  });
-  // An explicit fallback is preferable to arbitrarily downloading the wrong build.
-  if (matches.length !== 1) return null;
-  const asset = matches[0];
-  const size = asset.size as number;
+  const assets = payload.assets;
+  const uniqueAsset = (pattern: RegExp, installer = false): DownloadAsset | undefined => {
+    const matches: DownloadAsset[] = [];
+    for (const asset of assets) {
+      if (!record(asset) || typeof asset.name !== 'string' || asset.state !== 'uploaded') continue;
+      if (installer ? !/\.exe$/i.test(asset.name) : !/\.(zip|exe)$/i.test(asset.name)) continue;
+      const match = pattern.exec(asset.name);
+      if (!match || (match.groups?.version && match.groups.version !== version.replace(/^v/i, ''))) continue;
+      const size = asset.size;
+      if (typeof size !== 'number' || !Number.isSafeInteger(size) || size <= 0) continue;
+      const url = asset.browser_download_url;
+      if (typeof url !== 'string' || safeAssetName(url, valid, version) !== asset.name) continue;
+      matches.push({ url, size, sizeLabel: formatReleaseSize(size) });
+    }
+    return matches.length === 1 ? matches[0] : undefined;
+  };
+  const main = uniqueAsset(valid.pattern);
+  if (!main) return null;
+  const installer = valid.setup && uniqueAsset(valid.setup, true);
   return {
-    url: asset.browser_download_url as string,
-    version,
-    size,
-    sizeLabel: formatReleaseSize(size),
+    ...main, version,
     releaseUrl: `https://github.com/${valid.repository}/releases/tag/${encodeURIComponent(version)}`,
+    ...(installer && { installer }),
   };
 }
 
@@ -121,16 +138,19 @@ function browserStorage(): ReleaseStorage | null {
 function readCache(storage: ReleaseStorage | null, key: string, config: ValidConfig, now: number, maxAge: number): ResolvedRelease | null {
   try {
     const value: unknown = JSON.parse(storage?.getItem(key) ?? 'null');
-    if (!record(value) || value.schema !== 1 || value.repository !== config.repository.toLowerCase() || value.assetPattern !== config.assetPattern) return null;
+    if (!record(value) || value.schema !== 1 || value.repository !== config.repository.toLowerCase() || value.assetPattern !== config.assetPattern
+      || value.installerPattern !== config.installerPattern) return null;
     if (typeof value.savedAt !== 'number' || !Number.isFinite(value.savedAt) || value.savedAt < 0 || value.savedAt > now || now - value.savedAt >= maxAge) return null;
     if (!record(value.release)) return null;
     const release = value.release;
-    const name = safeAssetName(release.url, config);
+    const fromCache = (item: Record<string, unknown>) => ({
+      name: safeAssetName(item.url, config), size: item.size, state: 'uploaded', browser_download_url: item.url,
+    });
     return parseLatestRelease({
       draft: false,
       prerelease: false,
       tag_name: release.version,
-      assets: [{ name, size: release.size, state: 'uploaded', browser_download_url: release.url }],
+      assets: [fromCache(release), ...(record(release.installer) ? [fromCache(release.installer)] : [])],
     }, config);
   } catch {
     return null;
@@ -143,8 +163,9 @@ function writeCache(storage: ReleaseStorage | null, key: string, config: ValidCo
       schema: 1,
       repository: config.repository.toLowerCase(),
       assetPattern: config.assetPattern,
+      installerPattern: config.installerPattern,
       savedAt: now,
-      release: { url: release.url, version: release.version, size: release.size },
+      release: { url: release.url, version: release.version, size: release.size, installer: release.installer },
     }));
   } catch {
     // Private browsing, storage policy and a full quota must not break downloads.
@@ -175,7 +196,7 @@ export function createReleaseResolver(environment: ReleaseResolverEnvironment = 
   return function resolve(config: ReleaseConfig, options: { signal?: AbortSignal } = {}): Promise<ResolvedRelease | null> {
     const valid = validConfig(config);
     if (!valid || options.signal?.aborted) return Promise.resolve(null);
-    const key = `${CACHE_PREFIX}${JSON.stringify([valid.repository.toLowerCase(), valid.assetPattern])}`;
+    const key = `${CACHE_PREFIX}${JSON.stringify([valid.repository.toLowerCase(), valid.assetPattern, ...(valid.installerPattern ? [valid.installerPattern] : [])])}`;
     const storage = environment.storage === undefined ? browserStorage() : environment.storage;
     const cached = readCache(storage, key, valid, now(), maxAge);
     if (cached) return Promise.resolve(cached);
