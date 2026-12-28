@@ -293,8 +293,10 @@ export const projects: Project[] = [
     ],
     usage: [
       { title: '选一个 Windows 版', body: '日常使用可选安装版，会为当前用户添加开始菜单入口。免安装版请完整解压到新文件夹，再双击 PanXu.exe。两种版本均需 Windows 10 或 11 x64、.NET Framework 4.7.2 或更高版本和 WebView2 运行时。' },
+      { title: '安装前核对文件', body: '在下载按钮下展开「核对下载文件」，选中刚下载的 EXE 或 ZIP。页面会在本机核对文件大小和 SHA-256。版本清单采用 Ed25519 签名，当前安装包没有 Windows 代码签名。文件不符或遇到安全警报时，请暂停安装。' },
       { title: '用模拟文件试一次', body: '在 PanXu.exe 所在的文件夹里打开 PowerShell，运行下面的命令。确认窗口顶部有「演练环境」提示，再试着体检、勾选和清理。演练使用模拟账号和回答，请勿填写真实密钥。', code: '.\\PanXu.exe --sandbox', language: 'PowerShell' },
       { title: '回到自己的电脑', body: '正常启动后选好磁盘，点「一键体检」。默认会请求管理员权限，取消提示后仍能做普通检查。按 Ctrl+K 搜索「C 盘满了」等问题。「设置 → 关于与更新」里可以找到离线指南和新版下载。' },
+      { title: '使用许可', body: '个人非商业使用免费。盘序的原创代码与随附原创指南采用 PolyForm Noncommercial 1.0.0。商业用途请先查看源码仓库中的 LICENSE 和 NOTICE，超出许可范围需另获书面授权。第三方组件遵循各自许可。' },
     ],
     note: '画面取自盘序的演练环境，磁盘、文件和 AI 回复均为模拟数据，演练目录显示为示例路径。空间数字只对应图中的演练。',
     source: 'https://github.com/heroliss/panxu', docs: 'https://github.com/heroliss/panxu#readme',
