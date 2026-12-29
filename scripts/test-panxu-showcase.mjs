@@ -60,6 +60,10 @@ check('each PanXu topic shows the matching screen, including the new resume inst
   const resume = story.sections.find(section => section.id === 'panxu-resume').paragraphs.join(' ');
   assert.match(resume, /按规则跳过.*相对路径.*Unity.*16 MiB.*128 MiB/);
   assert.match(resume, /首轮.*补查列表.*按跳过原因筛选.*排除范围/);
+  assert.match(duplicates, /含普通位置.*工程中的副本.*备份/);
+  assert.match(resume, /同样大小.*一起核对.*分步比对.*只选文件夹时不分步/);
+  assert.match(resume, /继续比对.*预计读取量.*全部剩余候选.*深入比对.*确认.*暂停/);
+  assert.match(resume, /工程引用.*含普通位置.*加快工程引用检查.*两份小文本/);
   const paragraphs = id => story.sections.find(section => section.id === id).paragraphs.join(' ');
   assert.match(paragraphs('panxu-score'), /保留.*新文件.*检测到变化/);
   assert.match(paragraphs('panxu-safety'), /目录本身.*深层文件/);
