@@ -57,6 +57,7 @@ check('each PanXu topic shows the matching screen, including the new resume inst
   const resume = story.sections.find(section => section.id === 'panxu-resume').paragraphs.join(' ');
   assert.match(resume, /按规则跳过.*相对路径.*Unity.*16 MiB.*128 MiB/);
   const usage = getProject('panxu').usage.map(item => item.body).join(' ');
+  assert.match(usage, /演练环境.*封面\.png.*8\.4 MB.*工程引用/);
   assert.match(usage, /阶段预览.*暂停刷新.*立即更新并重启.*只重启盘序/);
   assert.doesNotMatch(JSON.stringify(story.sections), /关闭「图片缩略图」|升级后会保留「仅手动」/);
 });
