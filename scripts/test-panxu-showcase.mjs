@@ -68,6 +68,8 @@ check('each PanXu topic shows the matching screen, including the new resume inst
   const usage = getProject('panxu').usage.map(item => item.body).join(' ');
   assert.match(usage, /演练环境.*封面\.png.*8\.4 MB.*工程引用/);
   assert.match(usage, /阶段预览.*暂停刷新.*立即更新并重启.*只重启盘序/);
+  assert.match(usage, /左上角版本号.*下次计划.*3 到 8 秒.*5 分钟.*12 小时.*限流/);
+  assert.match(usage, /窗口会保留.*重试并重启.*仅下载并校验.*旧版/);
   assert.doesNotMatch(JSON.stringify(story.sections), /关闭「图片缩略图」|升级后会保留「仅手动」/);
 });
 
