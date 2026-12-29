@@ -13,6 +13,7 @@ const resolver = registerHooks({ resolve(specifier, context, nextResolve) {
 } });
 const { PANXU_SHOT, PANXU_SWEEP_MS, panxuLayers, panxuPoints, panxuSteps } = await import('../src/data/panxu-showcase.ts');
 const { getProject } = await import('../src/data/projects.ts');
+const { alignInitialChapter } = await import('../src/scripts/initial-chapter.ts');
 const { getStoryMedia } = await import('../src/data/story-media.ts');
 const { default: story } = await import('../src/data/stories/panxu.ts');
 resolver.deregister();
@@ -56,11 +57,41 @@ check('each PanXu topic shows the matching screen, including the new resume inst
   assert.match(duplicates, /字节数.*BLAKE2b.*复制指纹/);
   const resume = story.sections.find(section => section.id === 'panxu-resume').paragraphs.join(' ');
   assert.match(resume, /按规则跳过.*相对路径.*Unity.*16 MiB.*128 MiB/);
+  assert.match(resume, /首轮.*补查列表.*按跳过原因筛选.*排除范围/);
+  const paragraphs = id => story.sections.find(section => section.id === id).paragraphs.join(' ');
+  assert.match(paragraphs('panxu-score'), /保留.*新文件.*检测到变化/);
+  assert.match(paragraphs('panxu-safety'), /目录本身.*深层文件/);
+  assert.match(paragraphs('panxu-history'), /清理期间的可用空间.*读数不完整.*停止处理.*仍然生效/);
   const usage = getProject('panxu').usage.map(item => item.body).join(' ');
   assert.match(usage, /演练环境.*封面\.png.*8\.4 MB.*工程引用/);
   assert.match(usage, /阶段预览.*暂停刷新.*立即更新并重启.*只重启盘序/);
   assert.doesNotMatch(JSON.stringify(story.sections), /关闭「图片缩略图」|升级后会保留「仅手动」/);
 });
+
+for (const [scenario, top, expected] of [
+  ['collapsed', -650, 1], ['below viewport', 1000, 1], ['visible', 116, 0],
+  ['back_forward', -650, 0], ['reload', -650, 0], ['wheel', -650, 0],
+  ['hashchange', -650, 0], ['disposed', -650, 0], ['second hash', -650, 0],
+]) {
+  const scrolls = [];
+  const page = Object.assign(new EventTarget(), {
+    innerHeight: 760, location: { hash: '#panxu' },
+    performance: { getEntriesByType: () => [{ type: ['back_forward', 'reload'].includes(scenario) ? scenario : 'navigate' }] },
+    document: { getElementById: id => id === 'panxu' && {
+      isConnected: true, matches: selector => selector === '.home-chapter',
+      getBoundingClientRect: () => ({ top }), scrollIntoView: opts => scrolls.push(opts),
+    } },
+    requestAnimationFrame: callback => callback(),
+  });
+  const controller = new AbortController();
+  alignInitialChapter(Promise.resolve(), controller.signal, page);
+  if (scenario === 'disposed') controller.abort();
+  if (scenario === 'second hash') page.location.hash = '#elsewhere';
+  if (scenario === 'wheel' || scenario === 'hashchange') page.dispatchEvent(new Event(scenario));
+  await Promise.resolve();
+  assert.deepEqual(scrolls, expected ? [{ behavior: 'instant', block: 'start' }] : [], scenario);
+}
+checks.push('direct chapter links, restored navigation and manual scroll');
 
 check('panels are cut from inside the screenshot and do not cover each other within a step', () => {
   assert.equal(new Set(panxuLayers.map(layer => layer.id)).size, panxuLayers.length, 'ids are unique');

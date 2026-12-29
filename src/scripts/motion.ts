@@ -1,4 +1,5 @@
 import { gsap } from 'gsap';
+import { alignInitialChapter } from './initial-chapter';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -56,7 +57,7 @@ function initializeMotion() {
   const options: MotionOptions = { signal, preference };
   const mount = (selector: string, load: () => Promise<(opts: MotionOptions) => Disposer>) => {
     if (!document.querySelector(selector)) return;
-    void load().then((setup) => {
+    return load().then((setup) => {
       if (disposed || signal.aborted) return;
       const cleanup = setup(options);
       if (disposed || signal.aborted) cleanup();
@@ -114,11 +115,11 @@ function initializeMotion() {
 
   // Route-scoped dynamic imports: each page only downloads the controllers its DOM needs.
   mount('[data-chapter-nav], [data-scroll-layer], [data-page-progress], a[data-magnetic], button[data-magnetic]', () => import('./expressive-motion').then(m => m.setupExpressiveMotion));
-  mount('[data-works-hall]', () => import('./hero-hall').then(m => m.setupHeroHall));
+  const hall = mount('[data-works-hall]', () => import('./hero-hall').then(m => m.setupHeroHall));
   mount('[data-ambient-region], .game-scene > .game-art', () => import('./project-motion').then(m => m.setupProjectMotion));
-  mount('[data-dub-reel], [data-framework-showcase]', () => import('./showcase-narratives').then(m => m.setupShowcaseNarratives));
+  const galleries = mount('[data-dub-reel], [data-framework-showcase]', () => import('./showcase-narratives').then(m => m.setupShowcaseNarratives));
   mount('[data-atoll-water]', () => import('./atoll-water').then(m => m.setupAtollWater));
-  mount('[data-panxu]', () => import('./panxu-showcase').then(m => m.setupPanxuShowcase));
+  const panxu = mount('[data-panxu]', () => import('./panxu-showcase').then(m => m.setupPanxuShowcase));
   mount('[data-atlas-showcase]', () => import('./atlas-showcase').then(m => m.setupAtlasShowcase));
   mount('[data-cost-showcase]', () => import('./cost-chart-showcase').then(m => m.setupCostChartShowcase));
   mount('[data-exploration-invitation]', () => import('./exploration-invitation').then(m => m.setupExplorationInvitation));
@@ -131,6 +132,9 @@ function initializeMotion() {
   mount('[data-works-orbit]', () => import('./works-orbit').then(m => m.setupWorksOrbit));
   mount('[data-about-studio], [data-studio-lost]', () => import('./about-studio-motion').then(m => m.setupAboutStudioMotion));
   mount('[data-site-footer]', () => import('./footer-motion').then(m => m.setupFooterMotion));
+
+  // A page restored from the back-forward cache already has its own reading position.
+  if (!dispose) alignInitialChapter(Promise.all([hall, galleries, panxu]), signal);
 
   if (storedPause !== undefined) {
     window.dispatchEvent(new CustomEvent('portfolio:motion-state', { detail: { paused: storedPause } }));
