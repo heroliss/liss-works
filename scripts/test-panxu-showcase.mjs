@@ -55,6 +55,8 @@ check('each PanXu topic shows the matching screen, including the new resume inst
   assert.match(duplicates, /64 MiB.*GIF 和 PDF.*32 MiB/);
   assert.match(duplicates, /仅手动.*清空预览缓存/);
   assert.match(duplicates, /字节数.*BLAKE2b.*复制指纹/);
+  assert.match(duplicates, /本页辅助选择.*预览规则勾选.*改留这份.*跨盘组.*撤回批选.*手动调整/);
+  assert.match(story.origin.paragraphs.join(' '), /占用图.*大小排行.*本层文件/);
   const resume = story.sections.find(section => section.id === 'panxu-resume').paragraphs.join(' ');
   assert.match(resume, /按规则跳过.*相对路径.*Unity.*16 MiB.*128 MiB/);
   assert.match(resume, /首轮.*补查列表.*按跳过原因筛选.*排除范围/);
@@ -62,6 +64,7 @@ check('each PanXu topic shows the matching screen, including the new resume inst
   assert.match(paragraphs('panxu-score'), /保留.*新文件.*检测到变化/);
   assert.match(paragraphs('panxu-safety'), /目录本身.*深层文件/);
   assert.match(paragraphs('panxu-history'), /清理期间的可用空间.*读数不完整.*停止处理.*仍然生效/);
+  assert.match(paragraphs('panxu-history'), /找回这批文件.*原位置和删除时间.*Windows 回收站.*未匹配.*永久删除/);
   const usage = getProject('panxu').usage.map(item => item.body).join(' ');
   assert.match(usage, /演练环境.*封面\.png.*8\.4 MB.*工程引用/);
   assert.match(usage, /阶段预览.*暂停刷新.*立即更新并重启.*只重启盘序/);
