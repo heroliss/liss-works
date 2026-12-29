@@ -90,6 +90,11 @@ test('PanXu selects a unique installer and portable package from the same formal
   assert.equal(release.releaseUrl, 'https://github.com/heroliss/panxu/releases/tag/v3.1.0');
   assert.equal(parse(setup), null);
   assert.equal(parse(upload('PanXu-3.0.0-win-x64.zip'), setup), null);
+  for (const retired of ['PanXu-win-x64.zip', 'PanXu-v3.1.0-win-x64.zip', 'PanXu-3.1.0-Windows-x64.zip']) {
+    assert.equal(parse(upload(retired), setup), null);
+    assert.equal(parse(zip, upload(retired), setup).url, zip.browser_download_url);
+  }
+  assert.equal(parse(zip, upload('PanXu-v3.1.0-setup-x64.exe')).installer, undefined);
   assert.equal(parseLatestRelease(payload([zip, setup], { tag_name, prerelease: true }), panxu), null);
   for (const other of [
     [], [setup, setup], [upload('PanXu-3.0.0-setup-x64.exe')],

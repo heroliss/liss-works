@@ -49,7 +49,11 @@ check('each PanXu topic shows the matching screen, including the new resume inst
   });
   assert.match(JSON.stringify(story.sections), /记住查重进度/);
   assert.match(JSON.stringify(story.sections), /列表预览」选「自动显示图片/);
-  assert.doesNotMatch(JSON.stringify(story.sections), /关闭「图片缩略图」/);
+  const duplicates = story.sections.find(section => section.id === 'panxu-duplicates').paragraphs.join(' ');
+  assert.match(duplicates, /图片和其他内容.*PDF 首页.*按页宽/);
+  assert.match(duplicates, /64 MiB.*GIF 和 PDF.*32 MiB/);
+  assert.match(duplicates, /仅手动.*清空预览缓存/);
+  assert.doesNotMatch(JSON.stringify(story.sections), /关闭「图片缩略图」|升级后会保留「仅手动」/);
 });
 
 check('panels are cut from inside the screenshot and do not cover each other within a step', () => {
