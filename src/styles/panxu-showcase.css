@@ -15,7 +15,13 @@
 .px-lab [data-tone=review] { --tone:var(--px-review); }
 .px-lab [data-tone=info] { --tone:var(--px-info); }
 .px-heading { align-items:end; }
-.px-tagline { font-size:clamp(22px,2.2vw,30px); line-height:1.5; }
+.px-heading #panxu-title::before,
+.detail-page[data-project="panxu"] .project-intro h1::before {
+  content:""; display:inline-block; inline-size:.95em; block-size:.95em;
+  vertical-align:-.08em; margin-inline-end:.18em;
+  background:center / contain no-repeat url('../assets/panxu-mark.svg');
+}
+.px-tagline { font-size:clamp(22px,2.2vw,30px); line-height:1.5; text-wrap:balance; }
 .px-introduction { display:grid; gap:14px; align-content:end; max-width:46ch; }
 .px-introduction p { margin:0; color:var(--muted); font-size:17px; line-height:1.85; }
 .px-stage { display:grid; gap:clamp(14px,2vw,22px); margin-top:clamp(28px,4vw,56px); }
