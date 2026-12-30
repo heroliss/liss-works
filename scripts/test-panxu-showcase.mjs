@@ -67,6 +67,8 @@ check('each PanXu topic shows the matching screen, including the new resume inst
   const paragraphs = id => story.sections.find(section => section.id === id).paragraphs.join(' ');
   assert.match(paragraphs('panxu-score'), /保留.*新文件.*检测到变化/);
   assert.match(story.origin.paragraphs.join(' '), /占用变化.*重扫相同位置.*增加.*减少.*读不全/);
+  assert.match(story.origin.paragraphs.join(' '), /跳过原因.*卷系统信息.*普通隐藏文件.*管理员.*错误码/);
+  assert.match(paragraphs('panxu-ai'), /AI 已配置.*现在检测.*启动时自动检测模型连接.*不附文件名.*AI 已连通/);
   assert.match(paragraphs('panxu-safety'), /文件数.*子目录数.*复查整个目录树.*深层.*保留这个目录.*最后一次检查/);
   assert.match(paragraphs('panxu-history'), /8\.4 MB.*同盘回收站.*整盘可用空间没有变化/);
   assert.match(paragraphs('panxu-history'), /默认只记本次运行.*本机加密保存.*目录相对名称.*单个文件名.*30 天.*清除/);
@@ -75,6 +77,7 @@ check('each PanXu topic shows the matching screen, including the new resume inst
   const usage = getProject('panxu').usage.map(item => item.body).join(' ');
   assert.match(usage, /演练环境.*封面\.png.*8\.4 MB.*工程引用/);
   assert.match(usage, /阶段预览.*暂停刷新.*立即更新并重启.*只重启盘序/);
+  assert.match(usage, /免安装版如提示路径过长.*完全退出.*整个 PanXu 文件夹/);
   assert.match(usage, /左上角版本号.*下次计划.*3 到 8 秒.*5 分钟.*12 小时.*限流/);
   assert.match(usage, /窗口会保留.*重试并重启.*仅下载并校验.*旧版/);
   assert.doesNotMatch(JSON.stringify(story.sections), /关闭「图片缩略图」|升级后会保留「仅手动」/);
