@@ -66,7 +66,10 @@ check('each PanXu topic shows the matching screen, including the new resume inst
   assert.match(resume, /工程引用.*含普通位置.*加快工程引用检查.*两份小文本/);
   const paragraphs = id => story.sections.find(section => section.id === id).paragraphs.join(' ');
   assert.match(paragraphs('panxu-score'), /保留.*新文件.*检测到变化/);
-  assert.match(paragraphs('panxu-safety'), /目录本身.*深层文件/);
+  assert.match(story.origin.paragraphs.join(' '), /占用变化.*重扫相同位置.*增加.*减少.*读不全/);
+  assert.match(paragraphs('panxu-safety'), /文件数.*子目录数.*复查整个目录树.*深层.*保留这个目录.*最后一次检查/);
+  assert.match(paragraphs('panxu-history'), /8\.4 MB.*同盘回收站.*整盘可用空间没有变化/);
+  assert.match(paragraphs('panxu-history'), /默认只记本次运行.*本机加密保存.*目录相对名称.*单个文件名.*30 天.*清除/);
   assert.match(paragraphs('panxu-history'), /清理期间的可用空间.*读数不完整.*停止处理.*仍然生效/);
   assert.match(paragraphs('panxu-history'), /找回这批文件.*原位置和删除时间.*Windows 回收站.*未匹配.*永久删除/);
   const usage = getProject('panxu').usage.map(item => item.body).join(' ');
