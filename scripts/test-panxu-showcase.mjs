@@ -15,7 +15,7 @@ const { PANXU_SHOT, PANXU_SWEEP_MS, panxuLayers, panxuPoints, panxuSteps } = awa
 const { getProject } = await import('../src/data/projects.ts');
 const { alignInitialChapter } = await import('../src/scripts/initial-chapter.ts');
 const { getStoryMedia } = await import('../src/data/story-media.ts');
-const { default: story } = await import('../src/data/stories/panxu.ts');
+const { default: story, panxuChapters } = await import('../src/data/stories/panxu.ts');
 resolver.deregister();
 
 const site = path.resolve(import.meta.dirname, '..');
@@ -45,6 +45,8 @@ check('each PanXu topic shows the matching screen, including the new resume inst
     'panxu-resume': '11-reference-coverage.webp',
     'panxu-safety': '04-cleanup-confirm.webp',
     'panxu-history': '10-operation-history.webp',
+    'panxu-performance': '15-performance.webp',
+    'panxu-tasks': '16-task-detail.webp',
     'panxu-model': '12-model-options.webp',
     'panxu-ai': '13-review-sample.webp',
   });
@@ -65,6 +67,16 @@ check('each PanXu topic shows the matching screen, including the new resume inst
   assert.match(resume, /继续比对.*预计读取量.*全部剩余候选.*深入比对.*确认.*暂停/);
   assert.match(resume, /工程引用.*含普通位置.*加快工程引用检查.*两份小文本/);
   const paragraphs = id => story.sections.find(section => section.id === id).paragraphs.join(' ');
+  assert.ok(panxuChapters.some(c => c.href === '#panxu-performance'));
+  assert.match(paragraphs('panxu-performance'), /CPU.*GPU.*轻量模式.*持续空闲.*本次允许.*盘序自身.*撤回.*不会关闭程序.*整机净变化/);
+  assert.match(paragraphs('panxu-tasks'), /直接子进程.*请求关闭.*当前用户.*至少 8 秒.*另行勾选风险.*强制结束.*未保存.*不会自动附加.*AI 不能/);
+  assert.ok(getProject('panxu').usage.some(item => item.code === '.\\PanXu.exe --monitor'));
+  for (const id of ['panxu-performance', 'panxu-tasks']) {
+    const name = contents[id].replace(/\.webp$/, '');
+    for (const suffix of ['', '-320', '-640', '-960', '-1600']) {
+      assert.ok(fs.existsSync(path.join(site, 'public/media/panxu', name + suffix + '.webp')), name + suffix);
+    }
+  }
   assert.match(paragraphs('panxu-score'), /保留.*新文件.*检测到变化/);
   assert.match(story.origin.paragraphs.join(' '), /占用变化.*重扫相同位置.*增加.*减少.*读不全/);
   assert.match(story.origin.paragraphs.join(' '), /跳过原因.*卷系统信息.*普通隐藏文件.*管理员.*错误码/);

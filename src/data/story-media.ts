@@ -8,6 +8,8 @@ const panxuShots: Record<string, string> = {
   'panxu-resume': '11-reference-coverage',
   'panxu-safety': '04-cleanup-confirm',
   'panxu-history': '10-operation-history',
+  'panxu-performance': '15-performance',
+  'panxu-tasks': '16-task-detail',
   'panxu-model': '12-model-options',
   'panxu-ai': '13-review-sample',
 };
