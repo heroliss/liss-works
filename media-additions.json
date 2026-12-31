@@ -219,6 +219,24 @@
       "capture_receipt": "verification/panxu-public-20261228/preview-261-capture.json"
     },
     {
+      "repo": "panxu",
+      "source": "captures/panxu/20261231/15-performance.png",
+      "source_sha256": "f263e99a5f0d1d6b627a1d443d61b797624822285bb611306d30d5794ee11662",
+      "width": 2640,
+      "height": 1720,
+      "authenticity": "PanXu 2.15.0, 2x Chrome capture (1320 × 860 CSS pixels). Performance monitor with application overview. Offline preview with simulated data only. No personal files or accounts.",
+      "capture_receipt": "verification/panxu-public-20261231/performance.json"
+    },
+    {
+      "repo": "panxu",
+      "source": "captures/panxu/20261231/16-task-detail.png",
+      "source_sha256": "b4f0bf3a9bf3cfdd00b3cffc70d97750d33adf71f133476f41fb6eed364fa73a",
+      "width": 2640,
+      "height": 1720,
+      "authenticity": "PanXu 2.15.0, 2x Chrome capture (1320 × 860 CSS pixels). Process details of the fictional browser (PID 2096). Offline preview with simulated data only. No personal files or accounts.",
+      "capture_receipt": "verification/panxu-public-20261231/performance.json"
+    },
+    {
       "repo": "china-house-price-map",
       "source": "captures/china-house-price-map/selected-20261118/v2-01-national-eight-metrics.png",
       "source_sha256": "c94d4a5bf499236c9b7e000c8e59bd45c6407f1b87af501a63f69e101e178585",

@@ -1,6 +1,6 @@
 {
   "schema": "showcase.website-media.v1",
-  "generated_at_utc": "2026-12-28T13:27:27.804765+00:00",
+  "generated_at_utc": "2026-12-31T09:53:27.595104+00:00",
   "source_manifest": "captures/selected-manifest.json",
   "source_manifest_sha256": "67d60c2289c031d14b180bc0b26ddcac2548fd7d425474912616c17353b85997",
   "originals_modified": false,
@@ -8995,6 +8995,142 @@
       ]
     },
     {
+      "repo": "panxu",
+      "source": "captures/panxu/20261231/15-performance.png",
+      "source_sha256": "f263e99a5f0d1d6b627a1d443d61b797624822285bb611306d30d5794ee11662",
+      "source_bytes": 354737,
+      "source_width": 2640,
+      "source_height": 1720,
+      "source_authenticity": "PanXu 2.15.0, 2x Chrome capture (1320 × 860 CSS pixels). Performance monitor with application overview. Offline preview with simulated data only. No personal files or accounts.",
+      "crop": false,
+      "upscaled": false,
+      "full": {
+        "path": "site/public/media/panxu/15-performance.webp",
+        "url": "/media/panxu/15-performance.webp",
+        "bytes": 246030,
+        "sha256": "75d4e3df0869e7b738a9dad81bb40c7d7b137b53075599086d81823f8dd59c4c",
+        "width": 2640,
+        "height": 1720,
+        "codec": "webp",
+        "quality": 92,
+        "lossless": true
+      },
+      "variants": [
+        {
+          "path": "site/public/media/panxu/15-performance-320.webp",
+          "url": "/media/panxu/15-performance-320.webp",
+          "bytes": 10388,
+          "sha256": "fbe03ae98a8d37a5e99f6876bb240a87b1f88505f808f2025a728de5e73474c0",
+          "width": 320,
+          "height": 208,
+          "codec": "webp",
+          "quality": 92,
+          "lossless": false
+        },
+        {
+          "path": "site/public/media/panxu/15-performance-640.webp",
+          "url": "/media/panxu/15-performance-640.webp",
+          "bytes": 30856,
+          "sha256": "b8fd69d90b60329cb4c9474b2cdcb5f0584c8c935f1d986b838bdbcdd2c91f68",
+          "width": 640,
+          "height": 417,
+          "codec": "webp",
+          "quality": 92,
+          "lossless": false
+        },
+        {
+          "path": "site/public/media/panxu/15-performance-960.webp",
+          "url": "/media/panxu/15-performance-960.webp",
+          "bytes": 58490,
+          "sha256": "903b23a0250b3985f6ed8b7cb540b174b8a46cc6526be8129ddd4c90413f9f21",
+          "width": 960,
+          "height": 625,
+          "codec": "webp",
+          "quality": 92,
+          "lossless": false
+        },
+        {
+          "path": "site/public/media/panxu/15-performance-1600.webp",
+          "url": "/media/panxu/15-performance-1600.webp",
+          "bytes": 122470,
+          "sha256": "d9fd737325d16fa142bee8db9b6b75164fede044807fe57deea918ae0f214a23",
+          "width": 1600,
+          "height": 1042,
+          "codec": "webp",
+          "quality": 92,
+          "lossless": false
+        }
+      ]
+    },
+    {
+      "repo": "panxu",
+      "source": "captures/panxu/20261231/16-task-detail.png",
+      "source_sha256": "b4f0bf3a9bf3cfdd00b3cffc70d97750d33adf71f133476f41fb6eed364fa73a",
+      "source_bytes": 406400,
+      "source_width": 2640,
+      "source_height": 1720,
+      "source_authenticity": "PanXu 2.15.0, 2x Chrome capture (1320 × 860 CSS pixels). Process details of the fictional browser (PID 2096). Offline preview with simulated data only. No personal files or accounts.",
+      "crop": false,
+      "upscaled": false,
+      "full": {
+        "path": "site/public/media/panxu/16-task-detail.webp",
+        "url": "/media/panxu/16-task-detail.webp",
+        "bytes": 169532,
+        "sha256": "ff5b864a9632ed3db07457924324d085a0f3782d181c71ed10703569c4e54575",
+        "width": 2640,
+        "height": 1720,
+        "codec": "webp",
+        "quality": 92,
+        "lossless": true
+      },
+      "variants": [
+        {
+          "path": "site/public/media/panxu/16-task-detail-320.webp",
+          "url": "/media/panxu/16-task-detail-320.webp",
+          "bytes": 9704,
+          "sha256": "63a17d60a06b1aea2076d3994486f712b1d77ea2d1c74e914d092bb74e286d59",
+          "width": 320,
+          "height": 208,
+          "codec": "webp",
+          "quality": 92,
+          "lossless": false
+        },
+        {
+          "path": "site/public/media/panxu/16-task-detail-640.webp",
+          "url": "/media/panxu/16-task-detail-640.webp",
+          "bytes": 26736,
+          "sha256": "835a2a0cba9859aeed1a7601e2a1e2a28541917221be9879534453f8f4fc09e0",
+          "width": 640,
+          "height": 417,
+          "codec": "webp",
+          "quality": 92,
+          "lossless": false
+        },
+        {
+          "path": "site/public/media/panxu/16-task-detail-960.webp",
+          "url": "/media/panxu/16-task-detail-960.webp",
+          "bytes": 51016,
+          "sha256": "b97fc889761ff846a2139706f3971c1e6e2d549c173538809d4a0dd2e202a62a",
+          "width": 960,
+          "height": 625,
+          "codec": "webp",
+          "quality": 92,
+          "lossless": false
+        },
+        {
+          "path": "site/public/media/panxu/16-task-detail-1600.webp",
+          "url": "/media/panxu/16-task-detail-1600.webp",
+          "bytes": 106052,
+          "sha256": "70d3849425027118d930a67066ee0322303244c061e5b5b6db66ab2fe335a952",
+          "width": 1600,
+          "height": 1042,
+          "codec": "webp",
+          "quality": 92,
+          "lossless": false
+        }
+      ]
+    },
+    {
       "repo": "china-house-price-map",
       "source": "captures/china-house-price-map/selected-20261118/v2-01-national-eight-metrics.png",
       "source_sha256": "c94d4a5bf499236c9b7e000c8e59bd45c6407f1b87af501a63f69e101e178585",
@@ -10541,16 +10677,16 @@
     "note": "Real map UI capture, 19.133 s, encoded 30 CFR with frame duplication; not a rendering performance claim."
   },
   "totals": {
-    "original_image_count": 179,
-    "exported_image_count": 745,
-    "source_image_bytes": 70325673,
-    "exported_image_bytes": 73748504,
+    "original_image_count": 181,
+    "exported_image_count": 755,
+    "source_image_bytes": 71086810,
+    "exported_image_bytes": 74579778,
     "video_bytes": 1363373,
-    "font_bytes": 423296,
-    "font_license_and_provenance_bytes": 18041,
-    "published_media_bytes": 75535173,
-    "total_public_asset_count": 751,
-    "total_public_asset_bytes": 75553214
+    "font_bytes": 425228,
+    "font_license_and_provenance_bytes": 17864,
+    "published_media_bytes": 76368379,
+    "total_public_asset_count": 761,
+    "total_public_asset_bytes": 76386243
   },
   "fonts": {
     "codec": "fontTools WOFF2 with Node native zlib Brotli (quality 11 / font mode), invoked by fontTools",
@@ -10647,6 +10783,7 @@
       "site/src/scripts/footer-motion.ts",
       "site/src/scripts/hero-hall-engine.ts",
       "site/src/scripts/hero-hall.ts",
+      "site/src/scripts/initial-chapter.ts",
       "site/src/scripts/lab-room-motion.ts",
       "site/src/scripts/layered-showcase.ts",
       "site/src/scripts/motion.ts",
@@ -10744,14 +10881,14 @@
       {
         "path": "site/public/fonts/noto-sans-sc-subset.woff2",
         "url": "/fonts/noto-sans-sc-subset.woff2",
-        "bytes": 408720,
-        "sha256": "532ea2b15601489fa74a83e99ed6ed1d0cba180d68c098cc449b24bfe12489ba",
+        "bytes": 410652,
+        "sha256": "9153ba8512db91471730cd08654baf3e70cf15da1601cd43c18d94c3420f53e4",
         "family": "Noto Sans SC",
         "source": "C:\\Windows\\Fonts\\NotoSansSC-VF.ttf",
         "source_sha256": "763146584cf0710223441356b4395e279021b0806c196614377a7a0174ae074a",
         "source_bytes": 17773244,
-        "requested_codepoints": 1450,
-        "included_codepoints": 1452,
+        "requested_codepoints": 1456,
+        "included_codepoints": 1458,
         "missing_cjk": [],
         "roundtrip_decode_verified": true
       }
@@ -10779,7 +10916,7 @@
     },
     {
       "path": "site/media-additions.json",
-      "sha256": "cb63570c37276de7b8be9e18bce218e14fecee5a8fcf7871025bcde99aeb2598"
+      "sha256": "6731e68673ad5d309bbf40344b73044f5a0616f03eb92d90e57c9a3df48e2749"
     }
   ]
 }
