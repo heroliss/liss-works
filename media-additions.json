@@ -220,21 +220,48 @@
     },
     {
       "repo": "panxu",
-      "source": "captures/panxu/20261231/15-performance.png",
-      "source_sha256": "f263e99a5f0d1d6b627a1d443d61b797624822285bb611306d30d5794ee11662",
+      "source": "captures/panxu/20261231-216/15-performance.png",
+      "source_sha256": "83737dd322d3d8622688623f076ca1157b6f23f7223364f3f62c2afc7d42c7de",
       "width": 2640,
       "height": 1720,
-      "authenticity": "PanXu 2.15.0, 2x Chrome capture (1320 × 860 CSS pixels). Performance monitor with application overview. Offline preview with simulated data only. No personal files or accounts.",
-      "capture_receipt": "verification/panxu-public-20261231/performance.json"
+      "authenticity": "PanXu 2.16.0, 2x Chrome capture (1320 × 860 CSS pixels). Performance monitor with application overview. Offline preview with simulated data only. No personal files or accounts.",
+      "capture_receipt": "verification/panxu-public-20261231-216/performance.json"
     },
     {
       "repo": "panxu",
-      "source": "captures/panxu/20261231/16-task-detail.png",
-      "source_sha256": "b4f0bf3a9bf3cfdd00b3cffc70d97750d33adf71f133476f41fb6eed364fa73a",
+      "source": "captures/panxu/20261231-216/16-task-detail.png",
+      "source_sha256": "a4f4ebdf3dac104f4590c3b26a721bd2f0d03064f7233b2359aafcd200520fa3",
       "width": 2640,
       "height": 1720,
-      "authenticity": "PanXu 2.15.0, 2x Chrome capture (1320 × 860 CSS pixels). Process details of the fictional browser (PID 2096). Offline preview with simulated data only. No personal files or accounts.",
-      "capture_receipt": "verification/panxu-public-20261231/performance.json"
+      "authenticity": "PanXu 2.16.0, 2x Chrome capture (1320 × 860 CSS pixels). Process details of the fictional browser (PID 2096). Offline preview with simulated data only. No personal files or accounts.",
+      "capture_receipt": "verification/panxu-public-20261231-216/performance.json"
+    },
+    {
+      "repo": "panxu",
+      "source": "captures/panxu/20261231-216/17-desktop-meter.png",
+      "source_sha256": "5ff1ff34661636ce41ee34a1e77a30b87fde3e43b47990729e3de47762cdeb39",
+      "width": 2640,
+      "height": 1720,
+      "authenticity": "PanXu 2.16.0, 2x Chrome capture (1320 × 860 CSS pixels). Desktop monitor settings with the panel layout in the dusk palette. Offline preview with simulated data only. No personal files or accounts.",
+      "capture_receipt": "verification/panxu-public-20261231-216/performance.json"
+    },
+    {
+      "repo": "panxu",
+      "source": "captures/panxu/20261231-216/18-metrics.png",
+      "source_sha256": "9ac373f48bf661b35927830621f230b20660a8e0e5e5ce0471ab77f77f65f48f",
+      "width": 2640,
+      "height": 1720,
+      "authenticity": "PanXu 2.16.0, 2x Chrome capture (1320 × 860 CSS pixels). Game preset and ordered metrics in the desktop monitor settings. Offline preview with simulated data only. No personal files or accounts.",
+      "capture_receipt": "verification/panxu-public-20261231-216/performance.json"
+    },
+    {
+      "repo": "panxu",
+      "source": "captures/panxu/20261231-216/19-taskbar.png",
+      "source_sha256": "dbac25114ddd4b26691dc6f21534a17ed8334c8df72d41bb601b30761fe4c022",
+      "width": 2640,
+      "height": 1720,
+      "authenticity": "PanXu 2.16.0, 2x Chrome capture (1320 × 860 CSS pixels). Enlarged preview of four sample numeric notification icons, not a live taskbar. Offline preview with simulated data only. No personal files or accounts.",
+      "capture_receipt": "verification/panxu-public-20261231-216/performance.json"
     },
     {
       "repo": "china-house-price-map",

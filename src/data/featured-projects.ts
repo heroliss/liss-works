@@ -43,7 +43,7 @@ export const homeFeaturedWorks: readonly HomeFeaturedWorkMeta[] = [
     shortName: '盘序',
     homeAnchor: '#panxu',
     hook: 'C 盘快满了，先看哪些能清',
-    highlight: '多盘体检、重复文件比对与轻量性能监控',
+    highlight: '多盘体检、重复文件比对与桌面性能监控',
   },
   {
     slug: 'china-house-price-map',

@@ -10,6 +10,7 @@ const panxuShots: Record<string, string> = {
   'panxu-history': '10-operation-history',
   'panxu-performance': '15-performance',
   'panxu-tasks': '16-task-detail',
+  'panxu-meter': '17-desktop-meter',
   'panxu-model': '12-model-options',
   'panxu-ai': '13-review-sample',
 };
