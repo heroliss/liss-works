@@ -1,6 +1,6 @@
 {
   "schema": "showcase.website-media.v1",
-  "generated_at_utc": "2026-12-31T09:53:27.595104+00:00",
+  "generated_at_utc": "2026-12-31T13:33:13.125521+00:00",
   "source_manifest": "captures/selected-manifest.json",
   "source_manifest_sha256": "67d60c2289c031d14b180bc0b26ddcac2548fd7d425474912616c17353b85997",
   "originals_modified": false,
@@ -8996,19 +8996,19 @@
     },
     {
       "repo": "panxu",
-      "source": "captures/panxu/20261231/15-performance.png",
-      "source_sha256": "f263e99a5f0d1d6b627a1d443d61b797624822285bb611306d30d5794ee11662",
-      "source_bytes": 354737,
+      "source": "captures/panxu/20261231-216/15-performance.png",
+      "source_sha256": "83737dd322d3d8622688623f076ca1157b6f23f7223364f3f62c2afc7d42c7de",
+      "source_bytes": 354832,
       "source_width": 2640,
       "source_height": 1720,
-      "source_authenticity": "PanXu 2.15.0, 2x Chrome capture (1320 × 860 CSS pixels). Performance monitor with application overview. Offline preview with simulated data only. No personal files or accounts.",
+      "source_authenticity": "PanXu 2.16.0, 2x Chrome capture (1320 × 860 CSS pixels). Performance monitor with application overview. Offline preview with simulated data only. No personal files or accounts.",
       "crop": false,
       "upscaled": false,
       "full": {
         "path": "site/public/media/panxu/15-performance.webp",
         "url": "/media/panxu/15-performance.webp",
-        "bytes": 246030,
-        "sha256": "75d4e3df0869e7b738a9dad81bb40c7d7b137b53075599086d81823f8dd59c4c",
+        "bytes": 241846,
+        "sha256": "1b3bd4a4dff472adef365fd42d631a35d1d2685fcf6090de462956614fa8e9ec",
         "width": 2640,
         "height": 1720,
         "codec": "webp",
@@ -9019,8 +9019,8 @@
         {
           "path": "site/public/media/panxu/15-performance-320.webp",
           "url": "/media/panxu/15-performance-320.webp",
-          "bytes": 10388,
-          "sha256": "fbe03ae98a8d37a5e99f6876bb240a87b1f88505f808f2025a728de5e73474c0",
+          "bytes": 10232,
+          "sha256": "f42ec6a5893c6f13c69f9e3da38ddbf25151d52248ca62f93f394778fbbe1702",
           "width": 320,
           "height": 208,
           "codec": "webp",
@@ -9030,8 +9030,8 @@
         {
           "path": "site/public/media/panxu/15-performance-640.webp",
           "url": "/media/panxu/15-performance-640.webp",
-          "bytes": 30856,
-          "sha256": "b8fd69d90b60329cb4c9474b2cdcb5f0584c8c935f1d986b838bdbcdd2c91f68",
+          "bytes": 30286,
+          "sha256": "9f7dd9510697b8813b8b4649912c835d7084c1d32b4fa40b9a65af5e97364b26",
           "width": 640,
           "height": 417,
           "codec": "webp",
@@ -9041,8 +9041,8 @@
         {
           "path": "site/public/media/panxu/15-performance-960.webp",
           "url": "/media/panxu/15-performance-960.webp",
-          "bytes": 58490,
-          "sha256": "903b23a0250b3985f6ed8b7cb540b174b8a46cc6526be8129ddd4c90413f9f21",
+          "bytes": 57450,
+          "sha256": "3bb3f4c79704b148379a72747a6410aaa2d75aa2afa36d427772ece03546c0d7",
           "width": 960,
           "height": 625,
           "codec": "webp",
@@ -9052,8 +9052,8 @@
         {
           "path": "site/public/media/panxu/15-performance-1600.webp",
           "url": "/media/panxu/15-performance-1600.webp",
-          "bytes": 122470,
-          "sha256": "d9fd737325d16fa142bee8db9b6b75164fede044807fe57deea918ae0f214a23",
+          "bytes": 119774,
+          "sha256": "83b2fdc7a73a0967ebfaca49e3bc3946130e482af3fe862ef42987ac9722d5f6",
           "width": 1600,
           "height": 1042,
           "codec": "webp",
@@ -9064,19 +9064,19 @@
     },
     {
       "repo": "panxu",
-      "source": "captures/panxu/20261231/16-task-detail.png",
-      "source_sha256": "b4f0bf3a9bf3cfdd00b3cffc70d97750d33adf71f133476f41fb6eed364fa73a",
-      "source_bytes": 406400,
+      "source": "captures/panxu/20261231-216/16-task-detail.png",
+      "source_sha256": "a4f4ebdf3dac104f4590c3b26a721bd2f0d03064f7233b2359aafcd200520fa3",
+      "source_bytes": 403962,
       "source_width": 2640,
       "source_height": 1720,
-      "source_authenticity": "PanXu 2.15.0, 2x Chrome capture (1320 × 860 CSS pixels). Process details of the fictional browser (PID 2096). Offline preview with simulated data only. No personal files or accounts.",
+      "source_authenticity": "PanXu 2.16.0, 2x Chrome capture (1320 × 860 CSS pixels). Process details of the fictional browser (PID 2096). Offline preview with simulated data only. No personal files or accounts.",
       "crop": false,
       "upscaled": false,
       "full": {
         "path": "site/public/media/panxu/16-task-detail.webp",
         "url": "/media/panxu/16-task-detail.webp",
-        "bytes": 169532,
-        "sha256": "ff5b864a9632ed3db07457924324d085a0f3782d181c71ed10703569c4e54575",
+        "bytes": 168692,
+        "sha256": "c08b639c60fbef3b72348c2405cefbb4029d96c71ef2595fce01dcaa5401d020",
         "width": 2640,
         "height": 1720,
         "codec": "webp",
@@ -9087,8 +9087,8 @@
         {
           "path": "site/public/media/panxu/16-task-detail-320.webp",
           "url": "/media/panxu/16-task-detail-320.webp",
-          "bytes": 9704,
-          "sha256": "63a17d60a06b1aea2076d3994486f712b1d77ea2d1c74e914d092bb74e286d59",
+          "bytes": 9836,
+          "sha256": "5625d8a140656debd10b542522b8f0766d40b9aa2b19b9fafec9cc8a43bf2865",
           "width": 320,
           "height": 208,
           "codec": "webp",
@@ -9098,8 +9098,8 @@
         {
           "path": "site/public/media/panxu/16-task-detail-640.webp",
           "url": "/media/panxu/16-task-detail-640.webp",
-          "bytes": 26736,
-          "sha256": "835a2a0cba9859aeed1a7601e2a1e2a28541917221be9879534453f8f4fc09e0",
+          "bytes": 27338,
+          "sha256": "28ea3cd0904d855afdfd98ee3888f0dd009e1c60abf654e88c59e0d6f8d3e830",
           "width": 640,
           "height": 417,
           "codec": "webp",
@@ -9109,8 +9109,8 @@
         {
           "path": "site/public/media/panxu/16-task-detail-960.webp",
           "url": "/media/panxu/16-task-detail-960.webp",
-          "bytes": 51016,
-          "sha256": "b97fc889761ff846a2139706f3971c1e6e2d549c173538809d4a0dd2e202a62a",
+          "bytes": 52114,
+          "sha256": "caf2199decdb7b47b23bbf660853f8a21888f47cd070f7b0e12939796746baed",
           "width": 960,
           "height": 625,
           "codec": "webp",
@@ -9120,8 +9120,212 @@
         {
           "path": "site/public/media/panxu/16-task-detail-1600.webp",
           "url": "/media/panxu/16-task-detail-1600.webp",
-          "bytes": 106052,
-          "sha256": "70d3849425027118d930a67066ee0322303244c061e5b5b6db66ab2fe335a952",
+          "bytes": 112338,
+          "sha256": "dd45a4540fd59a6f3d105460739ed00fef3ad8a50f6fafa4794ec68a1a404a70",
+          "width": 1600,
+          "height": 1042,
+          "codec": "webp",
+          "quality": 92,
+          "lossless": false
+        }
+      ]
+    },
+    {
+      "repo": "panxu",
+      "source": "captures/panxu/20261231-216/17-desktop-meter.png",
+      "source_sha256": "5ff1ff34661636ce41ee34a1e77a30b87fde3e43b47990729e3de47762cdeb39",
+      "source_bytes": 469213,
+      "source_width": 2640,
+      "source_height": 1720,
+      "source_authenticity": "PanXu 2.16.0, 2x Chrome capture (1320 × 860 CSS pixels). Desktop monitor settings with the panel layout in the dusk palette. Offline preview with simulated data only. No personal files or accounts.",
+      "crop": false,
+      "upscaled": false,
+      "full": {
+        "path": "site/public/media/panxu/17-desktop-meter.webp",
+        "url": "/media/panxu/17-desktop-meter.webp",
+        "bytes": 293414,
+        "sha256": "14768222ca2e481adb18205fd8db579b0e6d726aa9dc72218976d57d8c9a13b4",
+        "width": 2640,
+        "height": 1720,
+        "codec": "webp",
+        "quality": 92,
+        "lossless": true
+      },
+      "variants": [
+        {
+          "path": "site/public/media/panxu/17-desktop-meter-320.webp",
+          "url": "/media/panxu/17-desktop-meter-320.webp",
+          "bytes": 9804,
+          "sha256": "35de2e275c032eabb4e5943e4baee146dafc935796e00383848aeb5aa316c87f",
+          "width": 320,
+          "height": 208,
+          "codec": "webp",
+          "quality": 92,
+          "lossless": false
+        },
+        {
+          "path": "site/public/media/panxu/17-desktop-meter-640.webp",
+          "url": "/media/panxu/17-desktop-meter-640.webp",
+          "bytes": 26874,
+          "sha256": "8e3349a08c830b7e2e56be9a11aa32c598e8608ea728c60310e7927c64ac6167",
+          "width": 640,
+          "height": 417,
+          "codec": "webp",
+          "quality": 92,
+          "lossless": false
+        },
+        {
+          "path": "site/public/media/panxu/17-desktop-meter-960.webp",
+          "url": "/media/panxu/17-desktop-meter-960.webp",
+          "bytes": 49030,
+          "sha256": "a1f92e2d741ebd0509bb228480d1fad5ed51dd9d53a28e526b781fd5ecded468",
+          "width": 960,
+          "height": 625,
+          "codec": "webp",
+          "quality": 92,
+          "lossless": false
+        },
+        {
+          "path": "site/public/media/panxu/17-desktop-meter-1600.webp",
+          "url": "/media/panxu/17-desktop-meter-1600.webp",
+          "bytes": 100804,
+          "sha256": "107a14ae54c3b1be49460da4d88a31dce33aa7088b2e698a6754464fa4a19bb8",
+          "width": 1600,
+          "height": 1042,
+          "codec": "webp",
+          "quality": 92,
+          "lossless": false
+        }
+      ]
+    },
+    {
+      "repo": "panxu",
+      "source": "captures/panxu/20261231-216/18-metrics.png",
+      "source_sha256": "9ac373f48bf661b35927830621f230b20660a8e0e5e5ce0471ab77f77f65f48f",
+      "source_bytes": 509941,
+      "source_width": 2640,
+      "source_height": 1720,
+      "source_authenticity": "PanXu 2.16.0, 2x Chrome capture (1320 × 860 CSS pixels). Game preset and ordered metrics in the desktop monitor settings. Offline preview with simulated data only. No personal files or accounts.",
+      "crop": false,
+      "upscaled": false,
+      "full": {
+        "path": "site/public/media/panxu/18-metrics.webp",
+        "url": "/media/panxu/18-metrics.webp",
+        "bytes": 311936,
+        "sha256": "4b028f80a384052796483734a65cb49301267b9249fb924999871bf240402a59",
+        "width": 2640,
+        "height": 1720,
+        "codec": "webp",
+        "quality": 92,
+        "lossless": true
+      },
+      "variants": [
+        {
+          "path": "site/public/media/panxu/18-metrics-320.webp",
+          "url": "/media/panxu/18-metrics-320.webp",
+          "bytes": 10680,
+          "sha256": "51fe9f1246ac13e401dad54d56f5a7d0ef8f619deec2f52e2344541dbe0c55be",
+          "width": 320,
+          "height": 208,
+          "codec": "webp",
+          "quality": 92,
+          "lossless": false
+        },
+        {
+          "path": "site/public/media/panxu/18-metrics-640.webp",
+          "url": "/media/panxu/18-metrics-640.webp",
+          "bytes": 29618,
+          "sha256": "f908e2b01f9192ee282bcfdea2a057472a603bfcf122d600c2d96df68bd8863f",
+          "width": 640,
+          "height": 417,
+          "codec": "webp",
+          "quality": 92,
+          "lossless": false
+        },
+        {
+          "path": "site/public/media/panxu/18-metrics-960.webp",
+          "url": "/media/panxu/18-metrics-960.webp",
+          "bytes": 55356,
+          "sha256": "92793a38ce2bcd559508b9255e1fb1cf8a62537cadbe6e6369cfd9cf8c135361",
+          "width": 960,
+          "height": 625,
+          "codec": "webp",
+          "quality": 92,
+          "lossless": false
+        },
+        {
+          "path": "site/public/media/panxu/18-metrics-1600.webp",
+          "url": "/media/panxu/18-metrics-1600.webp",
+          "bytes": 117612,
+          "sha256": "4968532a5af85d1f30506c324e678d97d215e5c9f347ae24a09b1a5c32de81b2",
+          "width": 1600,
+          "height": 1042,
+          "codec": "webp",
+          "quality": 92,
+          "lossless": false
+        }
+      ]
+    },
+    {
+      "repo": "panxu",
+      "source": "captures/panxu/20261231-216/19-taskbar.png",
+      "source_sha256": "dbac25114ddd4b26691dc6f21534a17ed8334c8df72d41bb601b30761fe4c022",
+      "source_bytes": 630605,
+      "source_width": 2640,
+      "source_height": 1720,
+      "source_authenticity": "PanXu 2.16.0, 2x Chrome capture (1320 × 860 CSS pixels). Enlarged preview of four sample numeric notification icons, not a live taskbar. Offline preview with simulated data only. No personal files or accounts.",
+      "crop": false,
+      "upscaled": false,
+      "full": {
+        "path": "site/public/media/panxu/19-taskbar.webp",
+        "url": "/media/panxu/19-taskbar.webp",
+        "bytes": 389998,
+        "sha256": "af9c1ff573d62ac5d6ffdf53154a7d726b7303d1ce0d9adf710907076ff91967",
+        "width": 2640,
+        "height": 1720,
+        "codec": "webp",
+        "quality": 92,
+        "lossless": true
+      },
+      "variants": [
+        {
+          "path": "site/public/media/panxu/19-taskbar-320.webp",
+          "url": "/media/panxu/19-taskbar-320.webp",
+          "bytes": 8806,
+          "sha256": "bd62c91e2389193a03a50174d4c4ccb4832994231cb6c8bd870b57c604b9ab56",
+          "width": 320,
+          "height": 208,
+          "codec": "webp",
+          "quality": 92,
+          "lossless": false
+        },
+        {
+          "path": "site/public/media/panxu/19-taskbar-640.webp",
+          "url": "/media/panxu/19-taskbar-640.webp",
+          "bytes": 25716,
+          "sha256": "900d2626c1b125ea44100d8bf414d0e0d4b67c8a6a86856be503c473c1cc3c39",
+          "width": 640,
+          "height": 417,
+          "codec": "webp",
+          "quality": 92,
+          "lossless": false
+        },
+        {
+          "path": "site/public/media/panxu/19-taskbar-960.webp",
+          "url": "/media/panxu/19-taskbar-960.webp",
+          "bytes": 44916,
+          "sha256": "825aecd872475657f7b9e5bedb97b99b35915f5c7387605153569f40de39ae7b",
+          "width": 960,
+          "height": 625,
+          "codec": "webp",
+          "quality": 92,
+          "lossless": false
+        },
+        {
+          "path": "site/public/media/panxu/19-taskbar-1600.webp",
+          "url": "/media/panxu/19-taskbar-1600.webp",
+          "bytes": 97408,
+          "sha256": "6e34f5be196947dc6b2b1210161f27a4a65966f14afb3da4194645c1ac668d8a",
           "width": 1600,
           "height": 1042,
           "codec": "webp",
@@ -10677,16 +10881,16 @@
     "note": "Real map UI capture, 19.133 s, encoded 30 CFR with frame duplication; not a rendering performance claim."
   },
   "totals": {
-    "original_image_count": 181,
-    "exported_image_count": 755,
-    "source_image_bytes": 71086810,
-    "exported_image_bytes": 74579778,
+    "original_image_count": 184,
+    "exported_image_count": 770,
+    "source_image_bytes": 72694226,
+    "exported_image_bytes": 76150382,
     "video_bytes": 1363373,
-    "font_bytes": 425228,
-    "font_license_and_provenance_bytes": 17864,
-    "published_media_bytes": 76368379,
-    "total_public_asset_count": 761,
-    "total_public_asset_bytes": 76386243
+    "font_bytes": 425588,
+    "font_license_and_provenance_bytes": 18085,
+    "published_media_bytes": 77939343,
+    "total_public_asset_count": 776,
+    "total_public_asset_bytes": 77957428
   },
   "fonts": {
     "codec": "fontTools WOFF2 with Node native zlib Brotli (quality 11 / font mode), invoked by fontTools",
@@ -10881,14 +11085,14 @@
       {
         "path": "site/public/fonts/noto-sans-sc-subset.woff2",
         "url": "/fonts/noto-sans-sc-subset.woff2",
-        "bytes": 410652,
-        "sha256": "9153ba8512db91471730cd08654baf3e70cf15da1601cd43c18d94c3420f53e4",
+        "bytes": 411012,
+        "sha256": "25cabde04d4b733268e2ff827e3889697a7c16825df540dcd09d9c009877c116",
         "family": "Noto Sans SC",
         "source": "C:\\Windows\\Fonts\\NotoSansSC-VF.ttf",
         "source_sha256": "763146584cf0710223441356b4395e279021b0806c196614377a7a0174ae074a",
         "source_bytes": 17773244,
-        "requested_codepoints": 1456,
-        "included_codepoints": 1458,
+        "requested_codepoints": 1458,
+        "included_codepoints": 1460,
         "missing_cjk": [],
         "roundtrip_decode_verified": true
       }
@@ -10916,7 +11120,7 @@
     },
     {
       "path": "site/media-additions.json",
-      "sha256": "6731e68673ad5d309bbf40344b73044f5a0616f03eb92d90e57c9a3df48e2749"
+      "sha256": "ff400b6b536948812d646de9e9d9375f3ea348f224deb4da0de79067a780e39d"
     }
   ]
 }

@@ -193,34 +193,35 @@
 .detail-page[data-project="panxu"] .project-intro .button-row { width:min(350px,100%); min-width:0; margin-bottom:0; }
 .detail-page[data-project="panxu"] .engineering-topic { scroll-margin-top:148px; }
 /* Keep the interpretation beside the reading when following the performance chapter link. */
-.detail-page[data-project="panxu"] :is(#panxu-performance,#panxu-tasks) {
+.detail-page[data-project="panxu"] :is(#panxu-performance,#panxu-tasks,#panxu-meter) {
   scroll-margin-top:100px;
 }
-.detail-page[data-project="panxu"] :is(#panxu-performance,#panxu-tasks) .engineering-title { text-wrap:balance; }
-.detail-page[data-project="panxu"] :is(#panxu-performance,#panxu-tasks) .artifact-stage {
+.detail-page[data-project="panxu"] :is(#panxu-performance,#panxu-tasks,#panxu-meter) .engineering-title { text-wrap:balance; }
+.detail-page[data-project="panxu"] :is(#panxu-performance,#panxu-tasks,#panxu-meter) .artifact-stage {
   --artifact-rest-x:0deg; --artifact-rest-y:0deg; --artifact-rest-z:0deg;
   --artifact-response:.35; margin-block:4px 20px;
 }
 @media (min-width:901px) {
-  .detail-page[data-project="panxu"] :is(#panxu-performance,#panxu-tasks) {
+  .detail-page[data-project="panxu"] :is(#panxu-performance,#panxu-tasks,#panxu-meter) {
     display:grid; grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);
     align-items:start; gap:clamp(30px,4vw,64px); width:100%; margin-inline:0;
   }
-  .detail-page[data-project="panxu"] :is(#panxu-performance,#panxu-tasks) .engineering-copy {
+  .detail-page[data-project="panxu"] :is(#panxu-performance,#panxu-tasks,#panxu-meter) .engineering-copy {
     display:block; width:100%; margin:0;
   }
-  .detail-page[data-project="panxu"] :is(#panxu-performance,#panxu-tasks) .engineering-media {
+  .detail-page[data-project="panxu"] :is(#panxu-performance,#panxu-tasks,#panxu-meter) .engineering-media {
     order:0; margin-top:8px;
   }
   .detail-page[data-project="panxu"] #panxu-tasks .engineering-media { order:2; }
 }
 @media (min-width:901px) and (min-height:600px) {
-  .detail-page[data-project="panxu"] :is(#panxu-performance,#panxu-tasks) .engineering-media {
+  .detail-page[data-project="panxu"] :is(#panxu-performance,#panxu-tasks,#panxu-meter) .engineering-media {
     position:sticky; top:100px;
   }
 }
+/* Keep screenshots below both sticky navigation rows on phones. */
 @media (max-width:760px) {
-  .detail-page[data-project="panxu"] :is(#panxu-performance,#panxu-tasks) { scroll-margin-top:82px; }
+  .detail-page[data-project="panxu"] :is(#panxu-performance,#panxu-tasks,#panxu-meter) { scroll-margin-top:134px; }
 }
 .detail-page[data-project="panxu"] .usage code { font-size:14px; }
 @media(min-width:851px) {

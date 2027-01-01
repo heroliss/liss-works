@@ -47,6 +47,7 @@ check('each PanXu topic shows the matching screen, including the new resume inst
     'panxu-history': '10-operation-history.webp',
     'panxu-performance': '15-performance.webp',
     'panxu-tasks': '16-task-detail.webp',
+    'panxu-meter': '17-desktop-meter.webp',
     'panxu-model': '12-model-options.webp',
     'panxu-ai': '13-review-sample.webp',
   });
@@ -68,10 +69,14 @@ check('each PanXu topic shows the matching screen, including the new resume inst
   assert.match(resume, /工程引用.*含普通位置.*加快工程引用检查.*两份小文本/);
   const paragraphs = id => story.sections.find(section => section.id === id).paragraphs.join(' ');
   assert.ok(panxuChapters.some(c => c.href === '#panxu-performance'));
-  assert.match(paragraphs('panxu-performance'), /CPU.*GPU.*轻量模式.*持续空闲.*本次允许.*盘序自身.*撤回.*不会关闭程序.*整机净变化/);
+  assert.match(paragraphs('panxu-performance'), /CPU.*GPU.*AI 解读.*确认发送.*持续空闲.*本次允许.*盘序自身.*撤回.*不会关闭程序.*整机净变化/);
   assert.match(paragraphs('panxu-tasks'), /直接子进程.*请求关闭.*当前用户.*至少 8 秒.*另行勾选风险.*强制结束.*未保存.*不会自动附加.*AI 不能/);
   assert.ok(getProject('panxu').usage.some(item => item.code === '.\\PanXu.exe --monitor'));
-  for (const id of ['panxu-performance', 'panxu-tasks']) {
+  const meter = paragraphs('panxu-meter');
+  assert.match(meter, /圆环.*胶囊.*面板.*贴边条.*放大预览.*17 项.*温度.*横线/);
+  assert.match(meter, /任务栏通知区.*1 至 4 项.*短线段.*隐藏图标区.*点 × 默认收起到托盘.*自动释放主界面.*保留现场.*退出盘序/);
+  assert.doesNotMatch(JSON.stringify([getProject('panxu').usage, story.sections]), /轻量模式/);
+  for (const id of ['panxu-performance', 'panxu-tasks', 'panxu-meter']) {
     const name = contents[id].replace(/\.webp$/, '');
     for (const suffix of ['', '-320', '-640', '-960', '-1600']) {
       assert.ok(fs.existsSync(path.join(site, 'public/media/panxu', name + suffix + '.webp')), name + suffix);
